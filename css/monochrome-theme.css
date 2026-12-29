@@ -1,0 +1,661 @@
+/* ============================================================================
+ * TNT OneHub — Minimalist Monochrome Theme (Black & White, High Contrast)
+ * Giảm màu mè toàn trang, icon đen/trắng sạch sẽ, sửa triệt để các ô nền sáng
+ * chói / chữ khó đọc ở Dark Mode (Banana 3, AI Skills, Audio->Text, Image Studio).
+ * ============================================================================ */
+
+/* ---------- 1. Sidebar Icons & Active Item: Đen / Trắng tối giản ---------- */
+#sidebar-nav .nav-item svg,
+#sidebar button[data-tool="settings"] svg {
+  color: #27272a !important;
+}
+
+#sidebar-nav .nav-item.active,
+#sidebar button[data-tool="settings"].active {
+  background: #ebebeb !important;
+  color: #09090b !important;
+  box-shadow: none !important;
+}
+
+#sidebar-nav .nav-item.active svg,
+#sidebar button[data-tool="settings"].active svg {
+  color: #09090b !important;
+}
+
+body.tnt-theme-dark #sidebar-nav .nav-item svg,
+body.tnt-theme-dark #sidebar button[data-tool="settings"] svg,
+body.tnt-theme-dark .tool-panel > div:first-child svg,
+html.dark #sidebar-nav .nav-item svg,
+html.dark #sidebar button[data-tool="settings"] svg,
+html.dark .tool-panel > div:first-child svg {
+  color: #d4d4d8 !important;
+}
+
+body.tnt-theme-dark #sidebar-nav .nav-item.active,
+body.tnt-theme-dark #sidebar button[data-tool="settings"].active,
+html.dark #sidebar-nav .nav-item.active,
+html.dark #sidebar button[data-tool="settings"].active {
+  background: #212121 !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+body.tnt-theme-dark #sidebar-nav .nav-item.active svg,
+body.tnt-theme-dark #sidebar button[data-tool="settings"].active svg,
+html.dark #sidebar-nav .nav-item.active svg,
+html.dark #sidebar button[data-tool="settings"].active svg {
+  color: #ffffff !important;
+}
+
+/* ---------- 2. Icon header công cụ (Light: xám nhạt + icon đen / Dark: xám tối + icon trắng) ---------- */
+.tool-panel > div:first-child .w-10.h-10,
+.tool-panel > div:first-child .w-8.h-8 {
+  background-color: #f4f4f5 !important;
+  color: #18181b !important;
+}
+
+body.tnt-theme-dark .tool-panel > div:first-child .w-10.h-10,
+body.tnt-theme-dark .tool-panel > div:first-child .w-8.h-8,
+html.dark .tool-panel > div:first-child .w-10.h-10,
+html.dark .tool-panel > div:first-child .w-8.h-8 {
+  background-color: #1c1c1e !important;
+  color: #f4f4f5 !important;
+}
+
+/* ---------- 3. Dark Mode: Diệt sạch các ô nền sáng pastel chói & chữ tối khó đọc ---------- */
+body.tnt-theme-dark .tool-panel [class*="bg-amber-50"],
+body.tnt-theme-dark .tool-panel [class*="bg-rose-50"],
+body.tnt-theme-dark .tool-panel [class*="bg-indigo-50"],
+body.tnt-theme-dark .tool-panel [class*="bg-violet-50"],
+body.tnt-theme-dark .tool-panel [class*="bg-emerald-50"],
+body.tnt-theme-dark .tool-panel [class*="bg-sky-50"],
+body.tnt-theme-dark .tool-panel [class*="bg-blue-50"],
+body.tnt-theme-dark .tool-panel [class*="bg-orange-50"],
+body.tnt-theme-dark .tool-panel [class*="bg-purple-50"],
+body.tnt-theme-dark .tool-panel [class*="bg-pink-50"],
+body.tnt-theme-dark .tool-panel [class*="bg-teal-50"],
+body.tnt-theme-dark .tool-panel [class*="bg-cyan-50"],
+body.tnt-theme-dark .tool-panel [class*="bg-amber-100"],
+body.tnt-theme-dark .tool-panel [class*="bg-rose-100"],
+body.tnt-theme-dark .tool-panel [class*="bg-indigo-100"],
+body.tnt-theme-dark .tool-panel [class*="bg-violet-100"],
+body.tnt-theme-dark .tool-panel [class*="bg-emerald-100"],
+body.tnt-theme-dark .tool-panel [class*="bg-sky-100"],
+body.tnt-theme-dark .tool-panel [class*="bg-blue-100"],
+body.tnt-theme-dark .tool-panel [class*="bg-orange-100"],
+body.tnt-theme-dark .tool-panel [class*="bg-purple-100"],
+body.tnt-theme-dark .tool-panel [class*="bg-slate-200"],
+body.tnt-theme-dark .tool-panel [class*="from-rose-50"],
+body.tnt-theme-dark .tool-panel [class*="from-indigo-50"],
+body.tnt-theme-dark .tool-panel [class*="from-amber-50"],
+body.tnt-theme-dark .tool-panel [class*="from-emerald-50"],
+body.tnt-theme-dark .tool-panel [class*="from-sky-50"],
+body.tnt-theme-dark .tool-panel [class*="from-violet-50"],
+html.dark .tool-panel [class*="bg-amber-50"],
+html.dark .tool-panel [class*="bg-rose-50"],
+html.dark .tool-panel [class*="bg-indigo-50"],
+html.dark .tool-panel [class*="bg-violet-50"],
+html.dark .tool-panel [class*="bg-emerald-50"],
+html.dark .tool-panel [class*="bg-sky-50"],
+html.dark .tool-panel [class*="bg-blue-50"],
+html.dark .tool-panel [class*="bg-orange-50"],
+html.dark .tool-panel [class*="bg-purple-50"],
+html.dark .tool-panel [class*="bg-pink-50"],
+html.dark .tool-panel [class*="bg-teal-50"],
+html.dark .tool-panel [class*="bg-cyan-50"],
+html.dark .tool-panel [class*="bg-amber-100"],
+html.dark .tool-panel [class*="bg-rose-100"],
+html.dark .tool-panel [class*="bg-indigo-100"],
+html.dark .tool-panel [class*="bg-violet-100"],
+html.dark .tool-panel [class*="bg-emerald-100"],
+html.dark .tool-panel [class*="bg-sky-100"],
+html.dark .tool-panel [class*="bg-blue-100"],
+html.dark .tool-panel [class*="bg-orange-100"],
+html.dark .tool-panel [class*="bg-purple-100"],
+html.dark .tool-panel [class*="bg-slate-200"],
+html.dark .tool-panel [class*="from-rose-50"],
+html.dark .tool-panel [class*="from-indigo-50"],
+html.dark .tool-panel [class*="from-amber-50"],
+html.dark .tool-panel [class*="from-emerald-50"],
+html.dark .tool-panel [class*="from-sky-50"],
+html.dark .tool-panel [class*="from-violet-50"] {
+  background-color: #161618 !important;
+  background-image: none !important;
+  border-color: #2a2a2e !important;
+  color: #f4f4f5 !important;
+}
+
+/* Chỉnh màu chữ đậm bị chìm trên nền tối về trắng sáng rõ nét */
+body.tnt-theme-dark .tool-panel [class*="text-indigo-6"],
+body.tnt-theme-dark .tool-panel [class*="text-indigo-7"],
+body.tnt-theme-dark .tool-panel [class*="text-indigo-8"],
+body.tnt-theme-dark .tool-panel [class*="text-indigo-9"],
+body.tnt-theme-dark .tool-panel [class*="text-violet-6"],
+body.tnt-theme-dark .tool-panel [class*="text-violet-7"],
+body.tnt-theme-dark .tool-panel [class*="text-violet-8"],
+body.tnt-theme-dark .tool-panel [class*="text-purple-6"],
+body.tnt-theme-dark .tool-panel [class*="text-purple-7"],
+body.tnt-theme-dark .tool-panel [class*="text-purple-8"],
+body.tnt-theme-dark .tool-panel [class*="text-amber-6"],
+body.tnt-theme-dark .tool-panel [class*="text-amber-7"],
+body.tnt-theme-dark .tool-panel [class*="text-amber-8"],
+body.tnt-theme-dark .tool-panel [class*="text-amber-9"],
+body.tnt-theme-dark .tool-panel [class*="text-orange-6"],
+body.tnt-theme-dark .tool-panel [class*="text-orange-7"],
+body.tnt-theme-dark .tool-panel [class*="text-rose-6"],
+body.tnt-theme-dark .tool-panel [class*="text-rose-7"],
+body.tnt-theme-dark .tool-panel [class*="text-rose-8"],
+body.tnt-theme-dark .tool-panel [class*="text-emerald-6"],
+body.tnt-theme-dark .tool-panel [class*="text-emerald-7"],
+body.tnt-theme-dark .tool-panel [class*="text-emerald-8"],
+body.tnt-theme-dark .tool-panel [class*="text-sky-6"],
+body.tnt-theme-dark .tool-panel [class*="text-sky-7"],
+body.tnt-theme-dark .tool-panel [class*="text-sky-8"],
+body.tnt-theme-dark .tool-panel [class*="text-blue-7"],
+body.tnt-theme-dark .tool-panel [class*="text-blue-8"],
+html.dark .tool-panel [class*="text-indigo-6"],
+html.dark .tool-panel [class*="text-indigo-7"],
+html.dark .tool-panel [class*="text-indigo-8"],
+html.dark .tool-panel [class*="text-indigo-9"],
+html.dark .tool-panel [class*="text-violet-6"],
+html.dark .tool-panel [class*="text-violet-7"],
+html.dark .tool-panel [class*="text-violet-8"],
+html.dark .tool-panel [class*="text-purple-6"],
+html.dark .tool-panel [class*="text-purple-7"],
+html.dark .tool-panel [class*="text-purple-8"],
+html.dark .tool-panel [class*="text-amber-6"],
+html.dark .tool-panel [class*="text-amber-7"],
+html.dark .tool-panel [class*="text-amber-8"],
+html.dark .tool-panel [class*="text-amber-9"],
+html.dark .tool-panel [class*="text-orange-6"],
+html.dark .tool-panel [class*="text-orange-7"],
+html.dark .tool-panel [class*="text-rose-6"],
+html.dark .tool-panel [class*="text-rose-7"],
+html.dark .tool-panel [class*="text-rose-8"],
+html.dark .tool-panel [class*="text-emerald-6"],
+html.dark .tool-panel [class*="text-emerald-7"],
+html.dark .tool-panel [class*="text-emerald-8"],
+html.dark .tool-panel [class*="text-sky-6"],
+html.dark .tool-panel [class*="text-sky-7"],
+html.dark .tool-panel [class*="text-sky-8"],
+html.dark .tool-panel [class*="text-blue-7"],
+html.dark .tool-panel [class*="text-blue-8"] {
+  color: #e4e4e7 !important;
+}
+
+/* Giảm độ chói viền màu trong Dark Mode */
+body.tnt-theme-dark .tool-panel [class*="border-amber-"],
+body.tnt-theme-dark .tool-panel [class*="border-rose-"],
+body.tnt-theme-dark .tool-panel [class*="border-indigo-"],
+body.tnt-theme-dark .tool-panel [class*="border-violet-"],
+body.tnt-theme-dark .tool-panel [class*="border-emerald-"],
+body.tnt-theme-dark .tool-panel [class*="border-sky-"],
+body.tnt-theme-dark .tool-panel [class*="border-orange-"],
+body.tnt-theme-dark .tool-panel [class*="border-purple-"],
+html.dark .tool-panel [class*="border-amber-"],
+html.dark .tool-panel [class*="border-rose-"],
+html.dark .tool-panel [class*="border-indigo-"],
+html.dark .tool-panel [class*="border-violet-"],
+html.dark .tool-panel [class*="border-emerald-"],
+html.dark .tool-panel [class*="border-sky-"],
+html.dark .tool-panel [class*="border-orange-"],
+html.dark .tool-panel [class*="border-purple-"] {
+  border-color: #2a2a2e !important;
+}
+
+/* Nút hành động phụ màu mè -> trắng đen sạch sẽ; giữ tương phản cao dễ bấm */
+body.tnt-theme-dark #panel-ai-skills button.bg-violet-600,
+body.tnt-theme-dark #panel-ai-skills button.bg-indigo-600,
+html.dark #panel-ai-skills button.bg-violet-600,
+html.dark #panel-ai-skills button.bg-indigo-600 {
+  background-color: #f4f4f5 !important;
+  color: #09090b !important;
+}
+
+/* Gạch chân tab đang mở đơn sắc tinh tế */
+body.tnt-theme-dark .tnt-tab-chip.is-active,
+html.dark .tnt-tab-chip.is-active {
+  border-bottom-color: #f4f4f5 !important;
+}
+.tnt-tab-chip.is-active {
+  border-bottom-color: #18181b !important;
+}
+
+/* ---------- 4. Thư viện Đồ họa (Graphics Library): Sạch, tối giản Đen / Trắng ---------- */
+.gl-pack-swatch {
+  display: none !important;
+}
+
+.gl-pack-card {
+  border: 1px solid #e4e4e7 !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  padding: 18px !important;
+  gap: 10px !important;
+  transition: border-color 0.15s ease, transform 0.15s ease !important;
+}
+
+.gl-pack-card:hover {
+  border-color: #18181b !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06) !important;
+  transform: translateY(-2px);
+}
+
+.gl-pack-badge {
+  background: #f4f4f5 !important;
+  color: #18181b !important;
+  border: 1px solid #e4e4e7 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em;
+}
+
+.gl-pack-count {
+  color: #71717a !important;
+}
+
+.gl-pack-name {
+  color: #09090b !important;
+  font-weight: 700 !important;
+}
+
+.gl-pack-desc {
+  color: #52525b !important;
+  line-height: 1.5 !important;
+}
+
+.gl-pack-footer {
+  color: #18181b !important;
+  border-top: 1px solid #f4f4f5 !important;
+  padding-top: 10px !important;
+  font-weight: 600 !important;
+}
+
+body.tnt-theme-dark .gl-pack-card,
+html.dark .gl-pack-card {
+  background: #0d0d0e !important;
+  border-color: #242426 !important;
+}
+
+body.tnt-theme-dark .gl-pack-card:hover,
+html.dark .gl-pack-card:hover {
+  border-color: #f4f4f5 !important;
+  box-shadow: none !important;
+}
+
+body.tnt-theme-dark .gl-pack-badge,
+html.dark .gl-pack-badge {
+  background: #1c1c1e !important;
+  color: #f4f4f5 !important;
+  border-color: #2e2e32 !important;
+}
+
+body.tnt-theme-dark .gl-pack-name,
+html.dark .gl-pack-name {
+  color: #f4f4f5 !important;
+}
+
+body.tnt-theme-dark .gl-pack-desc,
+html.dark .gl-pack-desc,
+body.tnt-theme-dark .gl-pack-count,
+html.dark .gl-pack-count {
+  color: #a1a1aa !important;
+}
+
+body.tnt-theme-dark .gl-pack-footer,
+html.dark .gl-pack-footer {
+  color: #f4f4f5 !important;
+  border-top-color: #1f1f22 !important;
+}
+
+/* ---------- 5. MIT License: chữ trơn có gạch chân (bỏ vòng bao quanh) ---------- */
+#gl-mit-open.gl-mit-btn {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 2px 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #27272a !important;
+  font-weight: 600 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+  cursor: pointer;
+}
+
+#gl-mit-open.gl-mit-btn:hover {
+  color: #09090b !important;
+  opacity: 0.78;
+}
+
+body.tnt-theme-dark #gl-mit-open.gl-mit-btn,
+html.dark #gl-mit-open.gl-mit-btn {
+  color: #e4e4e7 !important;
+}
+
+/* ---------- 6. Thẻ Bộ Noel — Giáng sinh 2026 (Tông Noel hồng kem – xanh thông nhạt, có tuyết rơi, hỗ trợ cả Sáng & Tối, 100% code) ---------- */
+.gl-pack-card.gl-pack-is-noel,
+body.tnt-theme-dark .gl-pack-card.gl-pack-is-noel,
+html.dark .gl-pack-card.gl-pack-is-noel {
+  background:
+    radial-gradient(circle at 12% 14%, rgba(254, 202, 202, 0.72) 0%, transparent 48%),
+    radial-gradient(circle at 88% 86%, rgba(187, 247, 208, 0.62) 0%, transparent 46%),
+    radial-gradient(circle at 76% 18%, rgba(254, 243, 199, 0.75) 0%, transparent 44%),
+    linear-gradient(135deg, #fff1f2 0%, #fffbeb 48%, #ecfdf5 100%) !important;
+  border: 2px solid #dc2626 !important;
+  box-shadow:
+    inset 0 0 0 2px #f5d07a,
+    inset 0 0 0 3.5px #166534,
+    0 8px 22px rgba(185, 28, 28, 0.14) !important;
+  padding: 24px 20px 20px !important;
+  position: relative !important;
+  overflow: visible !important;
+  z-index: 1;
+}
+
+/* Chế độ Tối: giữ tông Noel nhạt dịu mắt, nổi rõ trên nền đen */
+body.tnt-theme-dark .gl-pack-card.gl-pack-is-noel,
+html.dark .gl-pack-card.gl-pack-is-noel {
+  background:
+    radial-gradient(circle at 12% 14%, rgba(254, 202, 202, 0.64) 0%, transparent 50%),
+    radial-gradient(circle at 88% 86%, rgba(167, 243, 208, 0.56) 0%, transparent 48%),
+    radial-gradient(circle at 76% 18%, rgba(254, 240, 138, 0.42) 0%, transparent 46%),
+    linear-gradient(135deg, #fbe8ea 0%, #f7f1de 48%, #e2f2e8 100%) !important;
+  box-shadow:
+    inset 0 0 0 2px #f5d07a,
+    inset 0 0 0 3.5px #15803d,
+    0 10px 28px rgba(220, 38, 38, 0.22) !important;
+}
+
+.gl-pack-card.gl-pack-is-noel:hover,
+body.tnt-theme-dark .gl-pack-card.gl-pack-is-noel:hover,
+html.dark .gl-pack-card.gl-pack-is-noel:hover {
+  transform: translateY(-2px);
+  border-color: #ef4444 !important;
+  box-shadow:
+    inset 0 0 0 2px #f5d07a,
+    inset 0 0 0 3.5px #15803d,
+    0 14px 30px rgba(220, 38, 38, 0.26) !important;
+}
+
+.gl-noel-code-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Lớp tuyết rơi cắt gọn trong viền thẻ, không che họa tiết góc */
+.gl-noel-snow-clip {
+  position: absolute;
+  inset: 2px;
+  border-radius: 14px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gl-noel-snow-layer {
+  position: absolute;
+  inset: -120px 0 0 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2.2px 2.2px at 18px 24px, rgba(255, 255, 255, 0.96) 70%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 62px 58px, rgba(255, 255, 255, 0.88) 70%, transparent 100%),
+    radial-gradient(2.6px 2.6px at 112px 18px, rgba(255, 255, 255, 0.95) 70%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 158px 72px, rgba(224, 242, 254, 0.9) 70%, transparent 100%),
+    radial-gradient(2.4px 2.4px at 198px 40px, rgba(255, 255, 255, 0.95) 70%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 40px 96px, rgba(224, 242, 254, 0.88) 70%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 136px 104px, rgba(255, 255, 255, 0.92) 70%, transparent 100%),
+    radial-gradient(1.7px 1.7px at 224px 88px, rgba(255, 255, 255, 0.85) 70%, transparent 100%);
+  background-size: 240px 120px;
+  filter: drop-shadow(0 0 2px rgba(14, 116, 144, 0.22));
+  animation: glNoelSnowFall 7.5s linear infinite;
+}
+
+.gl-noel-snow-layer.gl-noel-snow-slow {
+  opacity: 0.72;
+  background-size: 190px 120px;
+  animation: glNoelSnowDrift 11.5s linear infinite;
+}
+
+.gl-noel-snow-flake-dot {
+  position: absolute;
+  top: -16px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 11px;
+  line-height: 1;
+  text-shadow: 0 0 3px rgba(14, 116, 144, 0.28);
+  animation: glNoelFlakeDrop 8.5s linear infinite;
+}
+
+.gl-noel-snow-flake-dot.f1 { left: 16%; font-size: 10px; animation-duration: 9s; animation-delay: 0s; }
+.gl-noel-snow-flake-dot.f2 { left: 44%; font-size: 12px; animation-duration: 7.8s; animation-delay: -2.4s; }
+.gl-noel-snow-flake-dot.f3 { left: 72%; font-size: 9px; animation-duration: 10.2s; animation-delay: -5.1s; }
+.gl-noel-snow-flake-dot.f4 { left: 86%; font-size: 11px; animation-duration: 8.4s; animation-delay: -3.7s; }
+
+@keyframes glNoelSnowFall {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(12px, 120px, 0); }
+}
+
+@keyframes glNoelSnowDrift {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-14px, 120px, 0); }
+}
+
+@keyframes glNoelFlakeDrop {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.95; }
+  88% { opacity: 0.9; }
+  100% { transform: translate3d(10px, 285px, 0) rotate(220deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gl-noel-snow-layer,
+  .gl-noel-snow-flake-dot {
+    animation: none !important;
+  }
+}
+
+.gl-noel-hat-exact {
+  position: absolute;
+  top: -19px;
+  left: -14px;
+  width: 54px;
+  height: auto;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.16));
+  z-index: 2;
+}
+
+.gl-noel-garland {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 128px;
+  height: 24px;
+  z-index: 2;
+}
+
+.gl-noel-holly-exact {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 50px;
+  height: auto;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.14));
+  z-index: 2;
+}
+
+.gl-noel-gift-exact {
+  position: absolute;
+  bottom: -10px;
+  left: -10px;
+  width: 34px;
+  height: auto;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.16));
+  z-index: 2;
+}
+
+.gl-noel-flake-lg {
+  position: absolute;
+  right: 44px;
+  bottom: 10px;
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 1px 2px rgba(20, 83, 45, 0.16));
+  z-index: 2;
+}
+
+.gl-noel-flake-sm {
+  position: absolute;
+  right: 16px;
+  bottom: 58px;
+  width: 14px;
+  height: 14px;
+  z-index: 2;
+}
+
+.gl-pack-card.gl-pack-is-noel > *:not(.gl-noel-code-decor) {
+  position: relative;
+  z-index: 2;
+}
+
+.gl-pack-card.gl-pack-is-noel .gl-pack-top {
+  margin-top: 6px;
+}
+
+.gl-pack-card.gl-pack-is-noel .gl-pack-badge,
+body.tnt-theme-dark .gl-pack-card.gl-pack-is-noel .gl-pack-badge,
+html.dark .gl-pack-card.gl-pack-is-noel .gl-pack-badge {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  letter-spacing: 0.05em;
+}
+
+.gl-pack-card.gl-pack-is-noel .gl-pack-count,
+body.tnt-theme-dark .gl-pack-card.gl-pack-is-noel .gl-pack-count,
+html.dark .gl-pack-card.gl-pack-is-noel .gl-pack-count {
+  background: transparent !important;
+  color: #334155 !important;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.gl-pack-card.gl-pack-is-noel .gl-pack-name,
+body.tnt-theme-dark .gl-pack-card.gl-pack-is-noel .gl-pack-name,
+html.dark .gl-pack-card.gl-pack-is-noel .gl-pack-name {
+  color: #9a6d18 !important;
+  font-weight: 800 !important;
+  line-height: 1.28 !important;
+}
+
+.gl-pack-card.gl-pack-is-noel .gl-pack-desc,
+body.tnt-theme-dark .gl-pack-card.gl-pack-is-noel .gl-pack-desc,
+html.dark .gl-pack-card.gl-pack-is-noel .gl-pack-desc {
+  color: #334155 !important;
+  line-height: 1.5 !important;
+}
+
+.gl-pack-card.gl-pack-is-noel .gl-pack-footer,
+body.tnt-theme-dark .gl-pack-card.gl-pack-is-noel .gl-pack-footer,
+html.dark .gl-pack-card.gl-pack-is-noel .gl-pack-footer {
+  background: transparent !important;
+  color: #18181b !important;
+  border-top: 1px solid rgba(22, 101, 52, 0.2) !important;
+  border-radius: 0;
+  padding: 10px 0 0 !important;
+  margin-top: 8px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700 !important;
+  font-size: 0.84rem;
+  box-shadow: none;
+}
+
+/* ---------- 7. Hình minh họa mini gọn gàng cho các thẻ bộ sưu tập khác ---------- */
+.gl-pack-preview {
+  width: 100%;
+  height: 44px;
+  border-radius: 10px;
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin: 2px 0;
+}
+
+body.tnt-theme-dark .gl-pack-preview,
+html.dark .gl-pack-preview {
+  background: #161618;
+  border-color: #27272a;
+}
+
+.gl-mini-ui {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0 12px;
+}
+
+.gl-mini-btn-fill { width: 46px; height: 18px; border-radius: 6px; background: #18181b; display: inline-block; }
+.gl-mini-btn-out { width: 46px; height: 18px; border-radius: 6px; border: 1.5px solid #52525b; display: inline-block; }
+.gl-mini-orb { width: 22px; height: 22px; border-radius: 999px; border: 2px solid #18181b; box-shadow: 0 0 0 4px rgba(24,24,27,0.12); display: inline-block; }
+.gl-mini-card-line { width: 58px; height: 8px; border-radius: 999px; background: #a1a1aa; display: inline-block; }
+.gl-mini-aa { font-size: 20px; font-weight: 800; color: #18181b; line-height: 1; font-family: Georgia, serif; }
+.gl-mini-sublines { display: flex; flex-direction: column; gap: 4px; }
+.gl-mini-sublines i { width: 42px; height: 4px; border-radius: 4px; background: #a1a1aa; display: block; }
+.gl-mini-tile { width: 48px; height: 24px; border-radius: 6px; border: 1px solid #a1a1aa; background: rgba(255,255,255,0.7); display: inline-block; }
+.gl-mini-ring { width: 18px; height: 18px; border-radius: 999px; border: 2.5px solid #d4d4d8; border-top-color: #18181b; display: inline-block; }
+.gl-mini-dots { display: flex; gap: 4px; }
+.gl-mini-dots i { width: 6px; height: 6px; border-radius: 999px; background: #52525b; display: inline-block; }
+.gl-mini-pill { font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: #18181b; color: #fff; letter-spacing: 0.04em; }
+.gl-mini-pill.is-dot { background: #e4e4e7; color: #18181b; }
+.gl-mini-grid { width: 92%; height: 26px; border-radius: 6px; background-image: radial-gradient(#a1a1aa 1px, transparent 1px); background-size: 8px 8px; display: block; }
+.gl-mini-input { width: 76px; height: 18px; border-radius: 6px; border: 1.5px solid #71717a; background: rgba(255,255,255,0.8); display: inline-block; }
+.gl-mini-toggle { width: 28px; height: 16px; border-radius: 999px; background: #18181b; position: relative; display: inline-block; }
+.gl-mini-toggle::after { content: ''; position: absolute; right: 2px; top: 2px; width: 12px; height: 12px; border-radius: 999px; background: #fff; }
+.gl-mini-ticket { width: 108px; height: 24px; border-radius: 6px; border: 1.5px dashed #52525b; background: rgba(255,255,255,0.7); display: inline-block; }
+
+body.tnt-theme-dark .gl-mini-btn-fill,
+html.dark .gl-mini-btn-fill,
+body.tnt-theme-dark .gl-mini-pill:not(.is-dot),
+html.dark .gl-mini-pill:not(.is-dot),
+body.tnt-theme-dark .gl-mini-toggle,
+html.dark .gl-mini-toggle { background: #f4f4f5; color: #09090b; }
+body.tnt-theme-dark .gl-mini-toggle::after,
+html.dark .gl-mini-toggle::after { background: #09090b; }
+body.tnt-theme-dark .gl-mini-aa,
+html.dark .gl-mini-aa { color: #f4f4f5; }
+body.tnt-theme-dark .gl-mini-orb,
+html.dark .gl-mini-orb { border-color: #f4f4f5; box-shadow: 0 0 0 4px rgba(244,244,245,0.12); }
+body.tnt-theme-dark .gl-mini-ring,
+html.dark .gl-mini-ring { border-color: #3f3f46; border-top-color: #f4f4f5; }
+body.tnt-theme-dark .gl-mini-tile,
+html.dark .gl-mini-tile,
+body.tnt-theme-dark .gl-mini-input,
+html.dark .gl-mini-input,
+body.tnt-theme-dark .gl-mini-ticket,
+html.dark .gl-mini-ticket { background: #09090b; border-color: #52525b; }
+body.tnt-theme-dark .gl-mini-pill.is-dot,
+html.dark .gl-mini-pill.is-dot { background: #27272a; color: #f4f4f5; }
+
+/* ---------- Fix icon toolbar tối trong Phòng Thực hành Code (#cs-ide-box) ---------- */
+#cs-ide-box svg,
+#cs-ide-box button svg,
+#cs-explorer button svg,
+#cs-ide-box [data-lucide] {
+  color: #d4d4d8 !important;
+}
+
+#cs-ide-box button:hover svg,
+#cs-explorer button:hover svg {
+  color: #ffffff !important;
+}

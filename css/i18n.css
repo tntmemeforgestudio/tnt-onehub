@@ -1,0 +1,215 @@
+/* ============================================================================
+ * TNT OneHub — Bộ chọn ngôn ngữ nhanh (20 quốc gia + lá cờ Emoji)
+ * Tối ưu gọn nhẹ, không gây giật lag, đồng bộ Light & Pure Black Dark Mode.
+ * ============================================================================ */
+
+.tnt-lang-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.tnt-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.tnt-lang-btn:hover {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  color: #3730a3;
+}
+
+.tnt-lang-flag {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.tnt-lang-code {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.tnt-lang-caret {
+  font-size: 10px;
+  opacity: 0.65;
+}
+
+.tnt-lang-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 9950;
+  width: 248px;
+  max-height: 360px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.22);
+  display: none;
+  scrollbar-width: thin;
+}
+
+html[dir="rtl"] .tnt-lang-menu {
+  right: auto;
+  left: 0;
+}
+
+.tnt-lang-menu.is-open {
+  display: block;
+}
+
+.tnt-lang-menu-head {
+  padding: 6px 10px 7px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #64748b;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.tnt-lang-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #1e293b;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.tnt-lang-option:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.tnt-lang-option.is-active {
+  background: #eef2ff;
+  color: #4338ca;
+  font-weight: 800;
+}
+
+.tnt-lang-opt-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.tnt-lang-opt-check {
+  font-size: 12px;
+  font-weight: 900;
+  color: #4f46e5;
+}
+
+.tnt-lang-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(10px);
+  z-index: 10001;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(15, 23, 42, 0.92);
+  color: #ffffff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+
+.tnt-lang-toast.is-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Chế độ Tối đen thuần trung tính */
+html.dark .tnt-lang-btn {
+  background: #0f0f0f;
+  border-color: #262626;
+  color: #e4e4e7;
+}
+
+html.dark .tnt-lang-btn:hover {
+  background: #1a1a1a;
+  border-color: #3f3f46;
+  color: #ffffff;
+}
+
+html.dark .tnt-lang-menu {
+  background: rgba(12, 12, 14, 0.97);
+  border-color: #262626;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+}
+
+html.dark .tnt-lang-menu-head {
+  border-bottom-color: #1f1f23;
+  color: #a1a1aa;
+}
+
+html.dark .tnt-lang-option {
+  color: #e4e4e7;
+}
+
+html.dark .tnt-lang-option:hover {
+  background: #1c1c20;
+  color: #ffffff;
+}
+
+html.dark .tnt-lang-option.is-active {
+  background: rgba(99, 102, 241, 0.2);
+  color: #a5b4fc;
+}
+
+html.dark .tnt-lang-opt-check {
+  color: #818cf8;
+}
+
+html.dark .tnt-lang-toast {
+  background: rgba(244, 244, 245, 0.95);
+  color: #000000;
+}
+
+@media (max-width: 640px) {
+  .tnt-lang-label-name {
+    display: none;
+  }
+  .tnt-lang-menu {
+    width: 224px;
+    max-height: 300px;
+  }
+}

@@ -1,0 +1,8 @@
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Permissions-Policy: camera=(self), microphone=(self), display-capture=(self), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.mymemory.translated.net https://open.er-api.com https://speed.cloudflare.com; media-src 'self' blob: data: https:; frame-src 'self' blob: data: https://www.youtube-nocookie.com https://player.vimeo.com; manifest-src 'self'; worker-src 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self';

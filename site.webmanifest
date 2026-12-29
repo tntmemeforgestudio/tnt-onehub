@@ -1,0 +1,18 @@
+{
+  "name": "TNT OneHub — Bộ công cụ tiện ích web",
+  "short_name": "TNT OneHub",
+  "description": "Hub 40 công cụ web tĩnh chạy trực tiếp trên trình duyệt, 100.000+ website, 20.000 AI Skills và 20 gói ngôn ngữ.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "assets/logo.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+/* ============================================================================
+ * TNT OneHub — Custom Modern Dropdown & Range Slider
+ * Thay thế giao diện <select> thô sơ mặc định của hệ điều hành bằng menu nổi
+ * sắc nét, mượt mà, hỗ trợ đầy đủ bàn phím và Dark Mode đen thuần trung tính.
+ * ============================================================================ */
+
+.tnt-cs-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  font-family: inherit;
+}
+
+/* Giữ nguyên thẻ <select> gốc trong DOM để không ảnh hưởng JS cũ */
+select.tnt-cs-native {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.tnt-cs-trigger {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 36px 9px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #1e293b;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+  position: relative;
+}
+
+.tnt-cs-trigger:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.tnt-cs-wrap.is-open .tnt-cs-trigger,
+.tnt-cs-trigger:focus-visible {
+  outline: none;
+  border-color: #4f46e5;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14), 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.tnt-cs-label {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.tnt-cs-arrow {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 1.8px solid #64748b;
+  border-bottom: 1.8px solid #64748b;
+  transform: translateY(-65%) rotate(45deg);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease;
+  pointer-events: none;
+}
+
+.tnt-cs-wrap.is-open .tnt-cs-arrow {
+  transform: translateY(-30%) rotate(-135deg);
+  border-color: #4f46e5;
+}
+
+/* Menu nổi (render vào document.body để không bị overflow:hidden cắt mất) */
+.tnt-cs-menu {
+  position: fixed;
+  z-index: 9999;
+  min-width: 160px;
+  max-height: 290px;
+  overflow-y: auto;
+  padding: 6px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow:
+    0 16px 38px -10px rgba(15, 23, 42, 0.16),
+    0 4px 12px -4px rgba(15, 23, 42, 0.08);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.985);
+  transition: opacity 0.15s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.tnt-cs-menu.is-up {
+  transform: translateY(6px) scale(0.985);
+}
+
+.tnt-cs-menu.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.tnt-cs-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.tnt-cs-option:hover:not(:disabled),
+.tnt-cs-option.is-focused:not(:disabled) {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.tnt-cs-option.is-selected {
+  background: #eef2ff;
+  color: #4338ca;
+  font-weight: 700;
+}
+
+.tnt-cs-option.is-selected:hover:not(:disabled),
+.tnt-cs-option.is-selected.is-focused:not(:disabled) {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.tnt-cs-option:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.tnt-cs-option-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tnt-cs-check {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0;
+  color: #4f46e5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tnt-cs-option.is-selected .tnt-cs-check {
+  opacity: 1;
+}
+
+.tnt-cs-check::before {
+  content: '';
+  width: 5px;
+  height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(42deg) translate(-1px, -1px);
+}
+
+/* Chế độ Tối đen thuần trung tính (html.dark hoặc .mr-dark) */
+html.dark .tnt-cs-trigger,
+.mr-dark .tnt-cs-trigger {
+  color: #f4f4f5;
+  background: #0a0a0a;
+  border-color: #262626;
+  box-shadow: none;
+}
+
+html.dark .tnt-cs-trigger:hover,
+.mr-dark .tnt-cs-trigger:hover {
+  background: #141414;
+  border-color: #3f3f46;
+}
+
+html.dark .tnt-cs-wrap.is-open .tnt-cs-trigger,
+html.dark .tnt-cs-trigger:focus-visible,
+.mr-dark .tnt-cs-wrap.is-open .tnt-cs-trigger,
+.mr-dark .tnt-cs-trigger:focus-visible {
+  background: #0f0f0f;
+  border-color: #71717a;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+}
+
+html.dark .tnt-cs-arrow,
+.mr-dark .tnt-cs-arrow {
+  border-color: #a1a1aa;
+}
+
+html.dark .tnt-cs-wrap.is-open .tnt-cs-arrow,
+.mr-dark .tnt-cs-wrap.is-open .tnt-cs-arrow {
+  border-color: #f4f4f5;
+}
+
+.tnt-cs-menu.is-dark {
+  background: #0a0a0a;
+  border-color: #262626;
+  box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.82);
+  scrollbar-color: #3f3f46 transparent;
+}
+
+.tnt-cs-menu.is-dark .tnt-cs-option {
+  color: #d4d4d8;
+}
+
+.tnt-cs-menu.is-dark .tnt-cs-option:hover:not(:disabled),
+.tnt-cs-menu.is-dark .tnt-cs-option.is-focused:not(:disabled) {
+  background: #18181b;
+  color: #ffffff;
+}
+
+.tnt-cs-menu.is-dark .tnt-cs-option.is-selected {
+  background: #222225;
+  color: #ffffff;
+}
+
+.tnt-cs-menu.is-dark .tnt-cs-check {
+  color: #ffffff;
+}
+
+/* Làm mượt toàn bộ thanh trượt (input[type="range"]) cho đồng bộ */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 999px;
+  background: #4f46e5;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.16);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 17px;
+  height: 17px;
+  border-radius: 999px;
+  background: #4f46e5;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+html.dark input[type="range"],
+.mr-dark input[type="range"] {
+  background: #27272a;
+}
+
+html.dark input[type="range"]::-webkit-slider-thumb,
+.mr-dark input[type="range"]::-webkit-slider-thumb {
+  background: #f4f4f5;
+  border-color: #0a0a0a;
+}
+
+html.dark input[type="range"]::-moz-range-thumb,
+.mr-dark input[type="range"]::-moz-range-thumb {
+  background: #f4f4f5;
+  border-color: #0a0a0a;
+}

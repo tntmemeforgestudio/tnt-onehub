@@ -1,0 +1,1682 @@
+/* ==========================================================================
+   TNT OneHub — Thư viện Đồ họa (tách riêng CSS, dùng CSS variables)
+   Nền tối dùng đen/xám trung tính thuần (#000000, #0a0a0a, #141414, #2a2a2a)
+   ========================================================================== */
+
+#panel-graphics-library {
+  --gl-panel: #ffffff;
+  --gl-panel-alt: #f5f5f5;
+  --gl-border: #e5e5e5;
+  --gl-text: #111111;
+  --gl-muted: #525252;
+  --gl-accent: #4f46e5;
+  --gl-accent-soft: #eef2ff;
+  --gl-code-bg: #0a0a0a;
+  --gl-code-border: #2a2a2a;
+  --gl-code-text: #e5e5e5;
+  color: var(--gl-text);
+}
+
+body.tnt-theme-dark #panel-graphics-library {
+  --gl-panel: #0a0a0a;
+  --gl-panel-alt: #141414;
+  --gl-border: #2a2a2a;
+  --gl-text: #ffffff;
+  --gl-muted: #b3b3b3;
+  --gl-accent: #6366f1;
+  --gl-accent-soft: rgba(99, 102, 241, 0.2);
+  --gl-code-bg: #000000;
+  --gl-code-border: #333333;
+  --gl-code-text: #f5f5f5;
+}
+
+.gl-header-card {
+  background-color: var(--gl-panel);
+  border: 1px solid var(--gl-border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.gl-badge-owner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background-color: var(--gl-accent-soft);
+  color: var(--gl-accent);
+  border: 1px solid rgba(99, 102, 241, 0.28);
+}
+
+.gl-title {
+  color: var(--gl-text);
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.gl-subtitle {
+  color: var(--gl-muted);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.gl-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.25rem;
+}
+
+.gl-search-wrap {
+  position: relative;
+  flex: 1 1 220px;
+  max-width: 340px;
+}
+
+.gl-search-input {
+  width: 100%;
+  padding: 0.55rem 0.85rem 0.55rem 2.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--gl-border);
+  background-color: var(--gl-panel-alt);
+  color: var(--gl-text);
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.gl-search-input:focus {
+  border-color: var(--gl-accent);
+}
+
+.gl-search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gl-muted);
+  pointer-events: none;
+}
+
+.gl-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.gl-filter-btn {
+  padding: 0.4rem 0.8rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--gl-border);
+  background-color: var(--gl-panel-alt);
+  color: var(--gl-muted);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.gl-filter-btn:hover {
+  color: var(--gl-text);
+  border-color: var(--gl-accent);
+}
+
+.gl-filter-btn.is-active {
+  background-color: var(--gl-accent);
+  border-color: var(--gl-accent);
+  color: #ffffff;
+}
+
+.gl-stage-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--gl-border);
+  background-color: var(--gl-panel-alt);
+}
+
+.gl-stage-btn {
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  color: var(--gl-muted);
+  cursor: pointer;
+}
+
+.gl-stage-btn.is-active {
+  background-color: var(--gl-panel);
+  color: var(--gl-text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.gl-count-bar {
+  font-size: 0.78rem;
+  color: var(--gl-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+
+/* Bộ sưu tập (Collections / Packs) — gọn gàng, mở rộng vô hạn */
+.gl-pack-select {
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--gl-border);
+  background-color: var(--gl-panel-alt);
+  color: var(--gl-text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+}
+.gl-pack-select:focus {
+  border-color: var(--gl-accent);
+}
+.gl-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.7rem;
+  border: 1px solid var(--gl-border);
+  background-color: var(--gl-panel-alt);
+  color: var(--gl-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+.gl-back-btn:hover {
+  border-color: var(--gl-accent);
+}
+.gl-packs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.gl-pack-card {
+  background-color: var(--gl-panel);
+  border: 1px solid var(--gl-border);
+  border-radius: 1rem;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+  text-align: left;
+}
+.gl-pack-card:hover {
+  border-color: var(--gl-accent);
+  transform: translateY(-2px);
+}
+.gl-pack-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.gl-pack-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  color: #ffffff;
+}
+.gl-pack-count {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--gl-muted);
+}
+.gl-pack-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--gl-text);
+  margin: 0;
+}
+.gl-pack-desc {
+  font-size: 0.8rem;
+  color: var(--gl-muted);
+  line-height: 1.45;
+  flex: 1;
+}
+.gl-pack-footer {
+  margin-top: 0.25rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--gl-border);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--gl-accent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.gl-pack-swatch {
+  height: 5px;
+  border-radius: 9999px;
+  width: 100%;
+}
+.gl-hidden {
+  display: none !important;
+}
+
+/* Grid & Card */
+.gl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 1rem;
+}
+
+.gl-card {
+  background-color: var(--gl-panel);
+  border: 1px solid var(--gl-border);
+  border-radius: 1rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.gl-card:hover {
+  border-color: var(--gl-accent);
+  transform: translateY(-2px);
+}
+
+.gl-stage {
+  height: 148px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--gl-border);
+}
+
+.gl-stage.gl-stage-light {
+  background-color: #f8f8f8;
+  background-image: radial-gradient(#d4d4d4 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: #111111;
+}
+
+.gl-stage.gl-stage-dark {
+  background-color: #000000;
+  background-image: radial-gradient(#262626 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: #ffffff;
+}
+
+.gl-card-body {
+  padding: 0.95rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.gl-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.gl-cat-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--gl-accent);
+  background-color: var(--gl-accent-soft);
+  padding: 0.18rem 0.5rem;
+  border-radius: 9999px;
+}
+
+.gl-card-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--gl-text);
+  margin: 0;
+}
+
+.gl-card-desc {
+  font-size: 0.78rem;
+  color: var(--gl-muted);
+  line-height: 1.45;
+  flex: 1;
+}
+
+.gl-card-actions {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+
+.gl-btn-action {
+  flex: 1;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--gl-border);
+  background-color: var(--gl-panel-alt);
+  color: var(--gl-text);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.gl-btn-action:hover {
+  border-color: var(--gl-accent);
+}
+
+.gl-btn-action.gl-primary {
+  background-color: var(--gl-accent);
+  border-color: var(--gl-accent);
+  color: #ffffff;
+}
+
+.gl-btn-action.gl-primary:hover {
+  filter: brightness(1.08);
+}
+
+.gl-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2.5rem 1rem;
+  border: 1px dashed var(--gl-border);
+  border-radius: 1rem;
+  color: var(--gl-muted);
+  background-color: var(--gl-panel);
+  font-size: 0.875rem;
+}
+
+/* Modal xem chi tiết & sao chép mã */
+.gl-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(0, 0, 0, 0.78);
+}
+
+.gl-modal.is-open {
+  display: flex;
+}
+
+.gl-modal-dialog {
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  background-color: var(--gl-panel);
+  border: 1px solid var(--gl-border);
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.gl-modal-head {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--gl-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.gl-modal-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--gl-text);
+  margin: 0;
+}
+
+.gl-modal-close {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--gl-border);
+  background-color: var(--gl-panel-alt);
+  color: var(--gl-text);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.gl-modal-close:hover {
+  border-color: var(--gl-accent);
+}
+
+.gl-modal-body {
+  padding: 1.15rem 1.25rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.gl-modal-stage {
+  height: 180px;
+  border-radius: 0.85rem;
+  border: 1px solid var(--gl-border);
+}
+
+.gl-code-tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.gl-code-tabs {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.gl-code-tab {
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.55rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid var(--gl-border);
+  background-color: var(--gl-panel-alt);
+  color: var(--gl-muted);
+  cursor: pointer;
+}
+
+.gl-code-tab.is-active {
+  background-color: var(--gl-accent);
+  border-color: var(--gl-accent);
+  color: #ffffff;
+}
+
+.gl-code-pre {
+  margin: 0;
+  padding: 1rem;
+  border-radius: 0.85rem;
+  background-color: var(--gl-code-bg);
+  border: 1px solid var(--gl-code-border);
+  color: var(--gl-code-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  overflow: auto;
+  max-height: 290px;
+  white-space: pre;
+}
+
+/* ==========================================================================
+   LIVE DEMO COMPONENTS (scoped trong .gl-stage)
+   ========================================================================== */
+
+/* 1. Nút Gradient Phát sáng */
+.gl-btn-glow {
+  padding: 11px 24px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(168, 85, 247, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.gl-btn-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(168, 85, 247, 0.65);
+}
+
+/* 2. Nút Viền Neon */
+.gl-btn-neon {
+  padding: 10px 22px;
+  border-radius: 10px;
+  border: 2px solid #22d3ee;
+  background: transparent;
+  color: #22d3ee;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.gl-stage-light .gl-btn-neon {
+  border-color: #0891b2;
+  color: #0891b2;
+}
+.gl-btn-neon:hover {
+  background-color: #22d3ee;
+  color: #000000;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.65);
+}
+
+/* 3. Nút Đẩy 3D */
+.gl-btn-3d {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 12px;
+  background: #10b981;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #047857;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.gl-btn-3d:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #047857;
+}
+
+/* 4. Nút Kính mờ */
+.gl-btn-glass {
+  padding: 10px 22px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.gl-stage-light .gl-btn-glass {
+  border-color: rgba(0, 0, 0, 0.18);
+  background: rgba(255, 255, 255, 0.65);
+}
+.gl-btn-glass:hover {
+  transform: translateY(-1px);
+  background: rgba(99, 102, 241, 0.25);
+}
+
+/* 5. Nút Viên thuốc Mũi tên */
+.gl-btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  border: none;
+  background: #f97316;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: gap 0.2s ease, background 0.2s ease;
+}
+.gl-btn-pill:hover {
+  gap: 13px;
+  background: #ea580c;
+}
+
+/* 6. Nút Gạch chân Động */
+.gl-btn-underline {
+  position: relative;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 6px 4px;
+  cursor: pointer;
+}
+.gl-btn-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #6366f1, #ec4899);
+  transition: width 0.25s ease;
+}
+.gl-btn-underline:hover::after {
+  width: 100%;
+}
+
+/* 7. Thẻ Kính mờ */
+.gl-card-glass {
+  width: 195px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 12px;
+}
+.gl-stage-light .gl-card-glass {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+.gl-card-glass strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+/* 8. Viền Gradient Xoay */
+.gl-card-border-anim {
+  position: relative;
+  padding: 2px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #6366f1, #ec4899, #22d3ee, #6366f1);
+  background-size: 300% 300%;
+  animation: glBorderFlow 3.5s linear infinite;
+}
+.gl-card-border-inner {
+  padding: 12px 22px;
+  border-radius: 12px;
+  background: #0a0a0a;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.gl-stage-light .gl-card-border-inner {
+  background: #ffffff;
+  color: #111111;
+}
+@keyframes glBorderFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+/* 9. Chữ Chuyển sắc Chạy */
+.gl-text-shimmer {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, #6366f1, #ec4899, #f59e0b, #6366f1);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: glShimmer 3s linear infinite;
+}
+@keyframes glShimmer {
+  to { background-position: 250% center; }
+}
+
+/* 10. Thẻ Nổi khi Rê chuột */
+.gl-card-lift {
+  width: 175px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #141414;
+  border: 1px solid #2a2a2a;
+  color: #ffffff;
+  font-size: 12px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  cursor: pointer;
+}
+.gl-stage-light .gl-card-lift {
+  background: #ffffff;
+  border-color: #e5e5e5;
+  color: #111111;
+}
+.gl-card-lift:hover {
+  transform: translateY(-6px);
+  border-color: #6366f1;
+  box-shadow: 0 14px 28px rgba(99, 102, 241, 0.28);
+}
+
+/* 11. Quầng sáng Mờ (Aurora Blob) */
+.gl-aurora-demo {
+  position: relative;
+  width: 180px;
+  height: 82px;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  background: #0a0a0a;
+  color: #ffffff;
+  border: 1px solid #262626;
+}
+.gl-aurora-demo::before {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.75), rgba(236, 72, 153, 0.35), transparent 70%);
+  filter: blur(18px);
+  animation: glAuroraMove 4s ease-in-out infinite alternate;
+}
+.gl-aurora-demo span {
+  position: relative;
+  z-index: 1;
+}
+@keyframes glAuroraMove {
+  from { transform: translate(-35px, -12px); }
+  to { transform: translate(35px, 12px); }
+}
+
+/* 12. Vòng Xoay Kép */
+.gl-loader-dual {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 4px solid transparent;
+  border-top-color: #6366f1;
+  border-bottom-color: #ec4899;
+  animation: glSpin 0.9s linear infinite;
+}
+@keyframes glSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* 13. Ba Chấm Nhảy */
+.gl-loader-dots {
+  display: inline-flex;
+  gap: 8px;
+}
+.gl-loader-dots span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #22d3ee;
+  animation: glBounce 1.1s infinite ease-in-out;
+}
+.gl-loader-dots span:nth-child(2) { animation-delay: 0.16s; background: #6366f1; }
+.gl-loader-dots span:nth-child(3) { animation-delay: 0.32s; background: #ec4899; }
+@keyframes glBounce {
+  0%, 80%, 100% { transform: scale(0.55); opacity: 0.5; }
+  40% { transform: scale(1.1); opacity: 1; }
+}
+
+/* 14. Thanh Tiến trình Sọc Chạy */
+.gl-progress-track {
+  width: 200px;
+  height: 12px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: rgba(128, 128, 128, 0.25);
+}
+.gl-progress-bar {
+  width: 72%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    #6366f1,
+    #6366f1 10px,
+    #818cf8 10px,
+    #818cf8 20px
+  );
+  background-size: 28px 28px;
+  animation: glStripe 0.9s linear infinite;
+}
+@keyframes glStripe {
+  to { background-position: 28px 0; }
+}
+
+/* 15. Nhãn Trực tiếp (Live Badge) */
+.gl-badge-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #ef4444;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+.gl-badge-live i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: glPulseDot 1.3s ease-out infinite;
+}
+@keyframes glPulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  100% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+}
+
+/* 16. Thẻ Thống kê KPI */
+.gl-kpi-card {
+  width: 185px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: #141414;
+  border: 1px solid #2a2a2a;
+  color: #ffffff;
+}
+.gl-stage-light .gl-kpi-card {
+  background: #ffffff;
+  border-color: #e5e5e5;
+  color: #111111;
+}
+.gl-kpi-label {
+  font-size: 11px;
+  opacity: 0.65;
+}
+.gl-kpi-val {
+  font-size: 22px;
+  font-weight: 900;
+  margin-top: 2px;
+}
+.gl-kpi-up {
+  font-size: 11px;
+  font-weight: 700;
+  color: #10b981;
+  margin-top: 3px;
+}
+
+/* 17. Hộp Thông báo (Toast Callout) */
+.gl-toast-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: #141414;
+  border: 1px solid #2a2a2a;
+  border-left: 4px solid #10b981;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.gl-stage-light .gl-toast-demo {
+  background: #ffffff;
+  border-color: #e5e5e5;
+  border-left-color: #10b981;
+  color: #111111;
+}
+
+/* ==========================================================================
+   BỘ SƯU TẬP GIÁNG SINH (NOEL) — Premium Layered CSS & SVG
+   ========================================================================== */
+
+/* 1. Khung Tuyết rơi CSS */
+.gl-noel-snow-box {
+  position: relative;
+  width: 224px;
+  height: 112px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #071324 0%, #102a43 60%, #194569 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: inset 0 0 28px rgba(56, 189, 248, 0.16);
+}
+.gl-noel-snow-box strong {
+  position: relative;
+  z-index: 2;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+.gl-noel-snow-box small {
+  position: relative;
+  z-index: 2;
+  font-size: 10px;
+  opacity: 0.88;
+}
+.gl-noel-snow-layer,
+.gl-noel-snow-layer::before {
+  content: "";
+  position: absolute;
+  inset: -40px 0 0 0;
+  background-image:
+    radial-gradient(2.2px 2.2px at 18px 22px, #fff 95%, transparent),
+    radial-gradient(2.6px 2.6px at 74px 48px, #fff 95%, transparent),
+    radial-gradient(1.8px 1.8px at 132px 18px, #fff 95%, transparent),
+    radial-gradient(2.2px 2.2px at 188px 62px, #fff 95%, transparent),
+    radial-gradient(2px 2px at 45px 88px, #fff 95%, transparent),
+    radial-gradient(1.6px 1.6px at 158px 94px, #fff 95%, transparent);
+  background-size: 220px 110px;
+  animation: glSnowFall 6s linear infinite;
+  pointer-events: none;
+}
+.gl-noel-snow-layer::before {
+  opacity: 0.55;
+  animation-duration: 9.5s;
+}
+@keyframes glSnowFall {
+  from { transform: translateY(0); }
+  to { transform: translateY(110px); }
+}
+
+/* 2. Nút Kẹo gậy (Candy Cane) */
+.gl-noel-candy-btn {
+  padding: 11px 24px;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  background: repeating-linear-gradient(
+    -45deg,
+    #dc2626,
+    #dc2626 10px,
+    #b91c1c 10px,
+    #b91c1c 20px
+  );
+  background-size: 28px 28px;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.gl-noel-candy-btn:hover {
+  transform: translateY(-2px);
+  animation: glCandyMove 0.8s linear infinite;
+  box-shadow: 0 10px 26px rgba(220, 38, 38, 0.65);
+}
+@keyframes glCandyMove {
+  to { background-position: 28px 0; }
+}
+
+/* 3. Dây đèn Thủy tinh Phát sáng (SVG + CSS Bloom) */
+.gl-noel-twinkle {
+  animation: glSvgTwinkle 1.8s ease-in-out infinite alternate;
+}
+.gl-noel-twinkle.d2 { animation-delay: 0.45s; }
+.gl-noel-twinkle.d3 { animation-delay: 0.9s; }
+.gl-noel-twinkle.d4 { animation-delay: 1.35s; }
+@keyframes glSvgTwinkle {
+  0% { opacity: 0.42; }
+  100% { opacity: 1; }
+}
+
+/* 4. Nhãn Noel Ribbon */
+.gl-noel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #991b1b, #dc2626);
+  border: 1.5px solid #fde047;
+  color: #fef9c3;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.35);
+}
+
+/* 5. Thiệp Chúc mừng Noel */
+.gl-noel-card {
+  width: 215px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(153, 27, 27, 0.92), rgba(20, 83, 45, 0.92));
+  border: 1px solid rgba(253, 224, 71, 0.65);
+  color: #ffffff;
+  text-align: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+.gl-noel-card strong {
+  display: block;
+  font-size: 14px;
+  color: #fde047;
+  letter-spacing: 0.03em;
+}
+.gl-noel-card span {
+  display: block;
+  font-size: 11px;
+  opacity: 0.92;
+  margin-top: 4px;
+}
+
+/* 6. Hộp quà Hover */
+.gl-noel-gift {
+  position: relative;
+  width: 64px;
+  height: 58px;
+  margin-top: 16px;
+  cursor: pointer;
+}
+.gl-noel-gift-body {
+  position: absolute;
+  bottom: 0;
+  left: 4px;
+  width: 56px;
+  height: 40px;
+  border-radius: 6px;
+  background: #dc2626;
+  border: 2px solid #991b1b;
+}
+.gl-noel-gift-body::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 100%;
+  background: #facc15;
+}
+.gl-noel-gift-lid {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 64px;
+  height: 16px;
+  border-radius: 5px;
+  background: #ef4444;
+  border: 2px solid #991b1b;
+  transition: transform 0.3s ease;
+  transform-origin: left bottom;
+}
+.gl-noel-gift-lid::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 100%;
+  background: #facc15;
+}
+.gl-noel-gift-lid::after {
+  content: "🎀";
+  position: absolute;
+  top: -19px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 18px;
+}
+.gl-noel-gift:hover .gl-noel-gift-lid {
+  transform: translateY(-10px) rotate(-14deg);
+}
+
+/* 7. Bông tuyết Pha lê Xoay chậm */
+.gl-noel-flake {
+  animation: glFlakeSpin 16s linear infinite;
+  filter: drop-shadow(0 0 8px rgba(125, 211, 252, 0.7));
+}
+@keyframes glFlakeSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* 9. Thanh Đếm ngược Noel */
+.gl-noel-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #0d0d0d;
+  border: 1px solid rgba(253, 224, 71, 0.4);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+}
+.gl-noel-cd-box {
+  min-width: 38px;
+  padding: 5px 6px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #1f1f1f, #111111);
+  border: 1px solid #333333;
+  text-align: center;
+  color: #fde047;
+  line-height: 1.1;
+}
+.gl-noel-cd-box strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 900;
+}
+.gl-noel-cd-box small {
+  font-size: 8px;
+  color: #d4d4d4;
+  text-transform: uppercase;
+}
+.gl-noel-cd-sep {
+  color: #ef4444;
+  font-weight: 900;
+  font-size: 14px;
+}
+
+/* 10. Chữ Vàng Ánh kim (Gold Foil) */
+.gl-noel-gold-text {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, #b45309, #fde047, #fef9c3, #f59e0b, #b45309);
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: glGoldFoil 3.4s linear infinite;
+  filter: drop-shadow(0 0 10px rgba(253, 224, 71, 0.35));
+}
+@keyframes glGoldFoil {
+  to { background-position: 240% center; }
+}
+
+/* 11. Nút Pha lê Băng (Frosted Ice CTA) */
+.gl-noel-ice-btn {
+  position: relative;
+  overflow: hidden;
+  padding: 10px 22px;
+  border-radius: 12px;
+  border: 1px solid rgba(186, 230, 253, 0.75);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.3), rgba(56, 189, 248, 0.14));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #e0f2fe;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.gl-stage-light .gl-noel-ice-btn {
+  color: #0369a1;
+  border-color: #0284c7;
+  background: linear-gradient(135deg, rgba(186, 230, 253, 0.7), rgba(224, 242, 254, 0.9));
+}
+.gl-noel-ice-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transition: left 0.45s ease;
+}
+.gl-noel-ice-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 26px rgba(56, 189, 248, 0.55);
+}
+.gl-noel-ice-btn:hover::after {
+  left: 140%;
+}
+
+/* 12. Thanh Tiến độ Gậy Kẹo */
+.gl-noel-progress {
+  width: 210px;
+  height: 14px;
+  padding: 2px;
+  border-radius: 9999px;
+  background: #171717;
+  border: 1px solid #333333;
+  overflow: hidden;
+}
+.gl-noel-progress-fill {
+  width: 78%;
+  height: 100%;
+  border-radius: 9999px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #dc2626,
+    #dc2626 9px,
+    #fef2f2 9px,
+    #fef2f2 16px,
+    #16a34a 16px,
+    #16a34a 25px
+  );
+  background-size: 35px 35px;
+  animation: glCandyBar 1.1s linear infinite;
+}
+@keyframes glCandyBar {
+  to { background-position: 35px 0; }
+}
+
+/* ==========================================================================
+   10 MẪU NOEL UI/CSS MỚI (KHÔNG DÙNG VECTOR THÔ)
+   ========================================================================== */
+
+/* A. Nút Kính Đỏ Ánh kim */
+.gl-noel-velvet-btn {
+  padding: 11px 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(253, 224, 71, 0.72);
+  background: linear-gradient(135deg, rgba(153, 27, 27, 0.88), rgba(220, 38, 38, 0.78));
+  color: #fef9c3;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 22px rgba(185, 28, 28, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.gl-noel-velvet-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 12px 28px rgba(220, 38, 38, 0.65);
+}
+
+/* B. Banner Khuyến mãi Noel */
+.gl-noel-promo {
+  width: 232px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #7f1d1d, #991b1b, #14532d);
+  border: 1px solid rgba(253, 224, 71, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #ffffff;
+}
+.gl-noel-promo-text strong {
+  display: block;
+  font-size: 11.5px;
+  color: #fde047;
+}
+.gl-noel-promo-text span {
+  font-size: 10px;
+  opacity: 0.9;
+}
+.gl-noel-promo-cta {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: none;
+  background: #fde047;
+  color: #111111;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* C. Thẻ Gói Noel Nổi bật */
+.gl-noel-tier {
+  width: 206px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #160909 0%, #0d0d0d 70%);
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  color: #ffffff;
+  font-size: 11px;
+  position: relative;
+}
+.gl-noel-tier-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(253, 224, 71, 0.16);
+  border: 1px solid rgba(253, 224, 71, 0.55);
+  color: #fde047;
+  font-size: 9px;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+.gl-noel-tier-price {
+  font-size: 18px;
+  font-weight: 900;
+  color: #ffffff;
+}
+.gl-noel-tier-desc {
+  color: #d4d4d4;
+  margin-top: 3px;
+  font-size: 10px;
+}
+
+/* D. Thanh Thông báo Đầu trang */
+.gl-noel-topbar {
+  position: relative;
+  overflow: hidden;
+  width: 234px;
+  padding: 8px 12px;
+  border-radius: 9999px;
+  background: #991b1b;
+  color: #fef9c3;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-align: center;
+  border: 1px solid rgba(253, 224, 71, 0.45);
+}
+.gl-noel-topbar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translateX(-100%);
+  animation: glTopShimmer 2.8s infinite;
+}
+@keyframes glTopShimmer {
+  to { transform: translateX(100%); }
+}
+
+/* E. Viền Hào quang Đỏ-Xanh */
+.gl-noel-glow-frame {
+  padding: 2px;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #dc2626, #fde047, #16a34a, #dc2626);
+  background-size: 300% 300%;
+  animation: glNoelGlowMove 4s ease infinite;
+}
+.gl-noel-glow-inner {
+  padding: 13px 20px;
+  border-radius: 12px;
+  background: #0a0a0a;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+.gl-stage-light .gl-noel-glow-inner {
+  background: #ffffff;
+  color: #111111;
+}
+@keyframes glNoelGlowMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* F. Chữ Đèn Neon Giáng sinh */
+.gl-noel-neon-sign {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #fee2e2;
+  text-shadow: 0 0 8px #ef4444, 0 0 20px #dc2626, 0 0 36px #991b1b;
+  animation: glNeonPulse 2s ease-in-out infinite alternate;
+}
+.gl-stage-light .gl-noel-neon-sign {
+  color: #991b1b;
+  text-shadow: 0 0 8px rgba(239, 68, 68, 0.35);
+}
+@keyframes glNeonPulse {
+  from { opacity: 0.85; }
+  to { opacity: 1; }
+}
+
+/* G. Vé Mã giảm giá Noel */
+.gl-noel-coupon {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px dashed #fde047;
+  background: #141414;
+  color: #ffffff;
+}
+.gl-noel-coupon-left {
+  padding: 10px 12px;
+  background: #b91c1c;
+  font-size: 11px;
+  font-weight: 900;
+  color: #fef9c3;
+}
+.gl-noel-coupon-right {
+  padding: 10px 13px;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #fde047;
+}
+
+/* H. Toast Thông báo Mùa Lễ */
+.gl-noel-toast {
+  width: 224px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: #111111;
+  border: 1px solid #2e2e2e;
+  border-left: 4px solid #facc15;
+  color: #ffffff;
+}
+.gl-noel-toast strong {
+  display: block;
+  font-size: 11.5px;
+  color: #fde047;
+}
+.gl-noel-toast span {
+  display: block;
+  font-size: 10px;
+  color: #d4d4d4;
+  margin-top: 2px;
+}
+
+/* I. Nền Bokeh Lễ hội */
+.gl-noel-bokeh {
+  position: relative;
+  width: 224px;
+  height: 108px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #080808;
+  border: 1px solid #2a2a2a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.gl-noel-bokeh::before,
+.gl-noel-bokeh::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(18px);
+  opacity: 0.65;
+  pointer-events: none;
+}
+.gl-noel-bokeh::before {
+  width: 96px;
+  height: 96px;
+  background: #dc2626;
+  top: -18px;
+  left: -12px;
+  animation: glBokehFloat 5s ease-in-out infinite alternate;
+}
+.gl-noel-bokeh::after {
+  width: 104px;
+  height: 104px;
+  background: #16a34a;
+  bottom: -24px;
+  right: -10px;
+  box-shadow: -70px -20px 28px rgba(250, 204, 21, 0.45);
+  animation: glBokehFloat 6s ease-in-out infinite alternate-reverse;
+}
+.gl-noel-bokeh span { position: relative; z-index: 1; }
+@keyframes glBokehFloat {
+  from { transform: translate(0, 0); }
+  to { transform: translate(18px, 10px); }
+}
+
+/* J. Khung Lời chúc Đôi Viền Vàng */
+.gl-noel-luxury {
+  padding: 5px;
+  border-radius: 12px;
+  border: 1px solid rgba(253, 224, 71, 0.55);
+  background: #0a0a0a;
+}
+.gl-noel-luxury-inner {
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 1px solid rgba(253, 224, 71, 0.35);
+  text-align: center;
+  color: #fef9c3;
+}
+.gl-noel-luxury-inner strong {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fde047;
+}
+.gl-noel-luxury-inner small {
+  display: block;
+  font-size: 10px;
+  color: #d4d4d4;
+  margin-top: 3px;
+  letter-spacing: 0.08em;
+}
+
+/* Custom Collection Dropdown (đẹp, đồng bộ Sáng/Đen thuần) */
+.gl-dd {
+  position: relative;
+  min-width: 245px;
+}
+.gl-dd-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--gl-border);
+  background-color: var(--gl-panel-alt);
+  color: var(--gl-text);
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.gl-dd-trigger:hover,
+.gl-dd.is-open .gl-dd-trigger {
+  border-color: var(--gl-accent);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
+}
+.gl-dd-caret {
+  transition: transform 0.18s ease;
+  opacity: 0.7;
+  font-size: 0.75rem;
+}
+.gl-dd.is-open .gl-dd-caret {
+  transform: rotate(180deg);
+}
+.gl-dd-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 290px;
+  z-index: 40;
+  background-color: var(--gl-panel);
+  border: 1px solid var(--gl-border);
+  border-radius: 0.95rem;
+  padding: 0.4rem;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+  display: none;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.gl-dd.is-open .gl-dd-menu {
+  display: flex;
+}
+.gl-dd-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.58rem 0.75rem;
+  border-radius: 0.65rem;
+  border: none;
+  background: transparent;
+  color: var(--gl-text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+.gl-dd-option:hover {
+  background-color: var(--gl-panel-alt);
+}
+.gl-dd-option.is-active {
+  background-color: var(--gl-accent-soft);
+  color: var(--gl-accent);
+  font-weight: 800;
+}
+.gl-dd-left {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.gl-dd-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+.gl-dd-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gl-muted);
+  background-color: var(--gl-panel-alt);
+  padding: 0.12rem 0.48rem;
+  border-radius: 9999px;
+}
+
+/* Nút Giấy phép MIT nổi bật ngay góc trên header */
+.gl-mit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #10b981;
+  background-color: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.38);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.gl-mit-btn:hover {
+  background-color: rgba(16, 185, 129, 0.2);
+  transform: translateY(-1px);
+}
+
+/* Tương tác thật ngay trong khung xem trước (.gl-stage) */
+.gl-stage button {
+  transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.2s ease;
+}
+.gl-stage button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+.gl-stage button:active {
+  transform: translateY(1px) scale(0.97);
+}
+.gl-stage input[type="text"],
+.gl-stage input[type="search"] {
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.gl-stage input[type="text"]:focus,
+.gl-stage input[type="search"]:focus {
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.35) !important;
+}
+.gl-stage [data-gl-toggle] {
+  cursor: pointer;
+  transition: background-color 0.2s ease, justify-content 0.2s ease, box-shadow 0.2s ease;
+}
+.gl-stage [data-gl-toggle].is-off {
+  background: #333333 !important;
+  box-shadow: none !important;
+  justify-content: flex-start !important;
+}

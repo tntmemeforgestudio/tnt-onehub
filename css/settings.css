@@ -1,0 +1,543 @@
+/* ==========================================================================
+   TNT OneHub — Giao diện Cài đặt (tách riêng CSS, dùng CSS variables)
+   ========================================================================== */
+
+html.tnt-font-sm { font-size: 14px; }
+html.tnt-font-md { font-size: 16px; }
+html.tnt-font-lg { font-size: 18px; }
+
+/* Phông chữ tùy chọn (không ảnh hưởng khung code monospace & icon) */
+html.tnt-ff-sans body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+html.tnt-ff-serif body { font-family: Georgia, 'Times New Roman', Cambria, serif; }
+html.tnt-ff-mono body { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+html.tnt-ff-rounded body { font-family: 'Nunito', 'Quicksand', 'SF Pro Rounded', ui-rounded, 'Segoe UI', sans-serif; }
+
+/* Kiểu nét chữ tùy chọn */
+html.tnt-fs-normal body { font-style: normal; font-weight: 400; }
+html.tnt-fs-italic body { font-style: italic; }
+html.tnt-fs-bold body { font-weight: 600; }
+html.tnt-fs-bold-italic body { font-style: italic; font-weight: 600; }
+html.tnt-fs-italic code,
+html.tnt-fs-italic pre,
+html.tnt-fs-italic .ts-screen,
+html.tnt-fs-italic .ts-input,
+html.tnt-fs-bold-italic code,
+html.tnt-fs-bold-italic pre,
+html.tnt-fs-bold-italic .ts-screen,
+html.tnt-fs-bold-italic .ts-input { font-style: normal; }
+
+#panel-settings {
+  --set-bg: #f8fafc;
+  --set-panel: #ffffff;
+  --set-panel-alt: #f1f5f9;
+  --set-border: #e2e8f0;
+  --set-text: #111111;
+  --set-muted: #737373;
+  --set-accent: #4f46e5;
+  --set-accent-soft: #eef2ff;
+  color: var(--set-text);
+}
+
+/* Chế độ Tối: nền đen/tối sâu, chữ trắng rõ nét, giữ nguyên màu sắc icon */
+body.tnt-theme-dark {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+body.tnt-theme-dark #panel-settings {
+  --set-bg: #000000;
+  --set-panel: #000000;
+  --set-panel-alt: #1a1a1a;
+  --set-border: #242424;
+  --set-text: #f5f5f5;
+  --set-muted: #a3a3a3;
+  --set-accent: #f5f5f5;
+  --set-accent-soft: #212121;
+}
+
+body.tnt-theme-dark aside#sidebar {
+  background-color: #050505 !important;
+  border-right: 1px solid #181818 !important;
+}
+
+/* Chân thanh điều hướng bên trái chứa nút Cài đặt (tránh bị nền xám sáng do bg-slate-50/70) */
+body.tnt-theme-dark aside#sidebar > div,
+body.tnt-theme-dark aside#sidebar .bg-slate-50\/70 {
+  background-color: #050505 !important;
+  border-color: transparent !important;
+  color: #d4d4d4 !important;
+}
+
+body.tnt-theme-dark main > div.sticky {
+  background-color: rgba(0, 0, 0, 0.94) !important;
+  border-bottom: 1px solid #181818 !important;
+}
+
+body.tnt-theme-dark main > div.sticky .tnt-tabs-shell {
+  background: transparent !important;
+  border-bottom: 0 !important;
+}
+
+body.tnt-theme-dark .tool-panel > .bg-white,
+body.tnt-theme-dark .tool-panel .bg-white {
+  background-color: #0a0a0a !important;
+  border-color: #2a2a2a !important;
+  color: #ffffff;
+}
+
+body.tnt-theme-dark .text-slate-900,
+body.tnt-theme-dark .text-slate-800,
+body.tnt-theme-dark .text-slate-700 {
+  color: #ffffff !important;
+}
+
+body.tnt-theme-dark .text-slate-600,
+body.tnt-theme-dark .text-slate-500,
+body.tnt-theme-dark .text-slate-400 {
+  color: #d4d4d4 !important;
+}
+
+body.tnt-theme-dark .bg-slate-50,
+body.tnt-theme-dark .bg-slate-100,
+body.tnt-theme-dark .bg-slate-50\/50,
+body.tnt-theme-dark .bg-slate-50\/70 {
+  background-color: #141414 !important;
+  color: #ffffff !important;
+}
+
+body.tnt-theme-dark .border-slate-200,
+body.tnt-theme-dark .border-slate-100 {
+  border-color: #2a2a2a !important;
+}
+
+body.tnt-theme-dark input:not([type="range"]):not([type="color"]):not([type="checkbox"]),
+body.tnt-theme-dark select,
+body.tnt-theme-dark textarea {
+  background-color: #141414 !important;
+  border-color: #333333 !important;
+  color: #ffffff !important;
+}
+
+body.tnt-theme-dark .nav-item:not(.active):hover {
+  background-color: #222222 !important;
+}
+
+body.tnt-theme-dark .nav-item:not(.active) {
+  color: #ffffff !important;
+}
+
+/* Giảm chuyển động */
+body.tnt-reduce-motion *,
+body.tnt-reduce-motion *::before,
+body.tnt-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+.set-shell {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  min-height: 480px;
+  box-shadow: none;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.set-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 14px 14px 0;
+  background: transparent;
+  border-right: 1px solid var(--set-border);
+}
+
+.set-sidebar-title {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--set-muted);
+  padding: 6px 12px 10px;
+}
+
+.set-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--set-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.set-nav-btn:hover {
+  background: rgba(15, 23, 42, 0.06);
+}
+
+body.tnt-theme-dark .set-nav-btn:hover {
+  background: #1a1a1a;
+}
+
+/* Mục đang chọn tối giản (không màu mè, không viền tím) */
+.set-nav-btn.active {
+  background: #ebebeb;
+  color: #111111;
+  border: 0;
+  font-weight: 600;
+}
+
+.set-nav-btn.active svg {
+  color: #111111;
+}
+
+body.tnt-theme-dark .set-nav-btn.active {
+  background: #212121;
+  color: #ffffff;
+  border: 0;
+}
+
+body.tnt-theme-dark .set-nav-btn.active svg {
+  color: #ffffff;
+}
+
+.set-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 0 28px 36px;
+  background: transparent;
+}
+
+.set-pane {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.set-pane.active {
+  display: flex;
+}
+
+.set-heading {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--set-text);
+}
+
+.set-sub {
+  font-size: 0.84rem;
+  color: var(--set-muted);
+  line-height: 1.5;
+  margin-top: 4px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--set-border);
+}
+
+.set-inline-note {
+  font-size: 0.78rem;
+  color: var(--set-muted);
+  padding: 8px 0 12px;
+  border-bottom: 1px solid var(--set-border);
+  line-height: 1.5;
+}
+
+/* Phẳng kiểu ChatGPT: bỏ khung bao từng mục, chỉ dùng đường kẻ mảnh ngang */
+.set-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+}
+
+.set-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--set-border);
+}
+
+.set-group > .set-row-desc {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--set-border);
+}
+
+.set-row-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--set-text);
+}
+
+.set-row-desc {
+  font-size: 0.78rem;
+  color: var(--set-muted);
+  margin-top: 2px;
+  line-height: 1.45;
+}
+
+.set-chip-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.set-chip {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--set-border);
+  background: transparent;
+  color: var(--set-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.set-chip:hover {
+  background: rgba(15, 23, 42, 0.05);
+}
+
+body.tnt-theme-dark .set-chip:hover {
+  background: #1f1f1f;
+}
+
+.set-chip.active {
+  background: #111111;
+  border-color: #111111;
+  color: #ffffff;
+}
+
+body.tnt-theme-dark .set-chip.active {
+  background: #f5f5f5;
+  border-color: #f5f5f5;
+  color: #000000;
+}
+
+.set-select {
+  min-width: 200px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--set-border);
+  background: var(--set-panel-alt);
+  color: var(--set-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.set-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--set-border);
+  background: transparent;
+  color: var(--set-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.set-btn:hover {
+  background: rgba(15, 23, 42, 0.06);
+}
+
+body.tnt-theme-dark .set-btn:hover {
+  background: #1f1f1f;
+}
+
+.set-btn-primary {
+  background: #111111;
+  border-color: #111111;
+  color: #ffffff;
+}
+
+body.tnt-theme-dark .set-btn-primary {
+  background: #f5f5f5;
+  border-color: #f5f5f5;
+  color: #000000;
+}
+
+.set-btn-danger {
+  background: transparent;
+  border-color: #fca5a5;
+  color: #dc2626;
+}
+
+body.tnt-theme-dark .set-btn-danger {
+  background: transparent;
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #f87171;
+}
+
+/* Thông số phẳng — không khung hộp bao quanh từng ô */
+.set-kv {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--set-border);
+}
+
+.set-stat {
+  padding: 2px 0;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+}
+
+.set-stat-k {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--set-muted);
+}
+
+.set-stat-v {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--set-text);
+  margin-top: 3px;
+}
+
+.set-footer {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--set-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--set-muted);
+}
+
+@media (max-width: 768px) {
+  .set-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .set-sidebar {
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--set-border);
+    padding: 8px;
+  }
+
+  .set-sidebar-title {
+    display: none;
+  }
+
+  .set-nav-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 8px 12px;
+    font-size: 0.8125rem;
+  }
+
+  .set-content {
+    padding: 16px;
+  }
+}
+
+/* Nút Cài đặt ở chân sidebar khi ở chế độ tối (chưa chọn) */
+body.tnt-theme-dark aside#sidebar button[data-tool="settings"]:not(.active) {
+  background-color: #141414 !important;
+  border-color: #333333 !important;
+  color: #ffffff !important;
+}
+body.tnt-theme-dark aside#sidebar button[data-tool="settings"]:not(.active):hover {
+  background-color: #222222 !important;
+}
+body.tnt-theme-dark aside#sidebar button[data-tool="settings"]:not(.active) svg {
+  color: #d4d4d4 !important;
+}
+
+/* Bảng điều khiển Khắc phục Lỗi (Whitelist Terminal) */
+.ts-shell {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #222222;
+  background: #000000;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.ts-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  background: #111111;
+  border-bottom: 1px solid #222222;
+}
+.ts-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #a3a3a3;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.ts-dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; }
+.ts-screen {
+  height: 300px;
+  overflow-y: auto;
+  padding: 12px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #e2e8f0;
+  background: #000000;
+}
+.ts-line { white-space: pre-wrap; word-break: break-word; margin-bottom: 2px; }
+.ts-cmd { color: #facc15; font-weight: 700; margin-top: 6px; }
+.ts-ok { color: #4ade80; }
+.ts-warn { color: #fbbf24; }
+.ts-err { color: #f87171; }
+.ts-info { color: #38bdf8; }
+.ts-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #000000;
+  border-top: 1px solid #222222;
+}
+.ts-prompt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #4ade80;
+  white-space: nowrap;
+}
+.ts-input {
+  flex: 1;
+  background: transparent !important;
+  border: 0 !important;
+  outline: none !important;
+  color: #f8fafc !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+}

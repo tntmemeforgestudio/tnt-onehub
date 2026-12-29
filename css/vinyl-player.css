@@ -1,0 +1,334 @@
+/* ============================================================================
+ * TNT OneHub — Đĩa Nghe Nhạc (TNT Vinyl Studio)
+ * Máy quay đĩa xoay thực tế, chỉnh ảnh bìa trực tiếp & chế độ Tâm điểm làm mờ nền.
+ * Hỗ trợ đầy đủ cả chế độ Sáng và Dark Mode đen thuần trung tính (#000000).
+ * ============================================================================ */
+
+.vn-stage-card {
+  position: relative;
+  border-radius: 22px;
+  border: 1px solid #e2e8f0;
+  background: radial-gradient(circle at 30% 20%, #f8fafc, #e2e8f0 95%);
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  overflow: hidden;
+  min-height: 360px;
+}
+
+html.dark .vn-stage-card {
+  border-color: #262626;
+  background: radial-gradient(circle at 35% 20%, #171717, #050505 88%);
+}
+
+/* Mâm máy quay đĩa */
+.vn-turntable {
+  position: relative;
+  width: min(330px, 86vw);
+  height: min(330px, 86vw);
+  border-radius: 28px;
+  background: linear-gradient(145deg, #1f1f23, #0c0c0e);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 24px 60px -16px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+/* Đĩa vinyl xoay */
+.vn-disc {
+  position: relative;
+  width: 82%;
+  height: 82%;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(
+      circle at center,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(circle at center, #111113 0%, #09090b 65%, #18181b 100%);
+  box-shadow:
+    0 0 0 4px rgba(0, 0, 0, 0.65),
+    0 14px 34px rgba(0, 0, 0, 0.6),
+    inset 0 0 24px rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: vpSpin 8s linear infinite;
+  animation-play-state: paused;
+  overflow: hidden;
+}
+
+.vn-disc.is-playing {
+  animation-play-state: running;
+}
+
+/* Các kiểu màu mặt đĩa */
+.vn-disc.skin-gold {
+  background:
+    repeating-radial-gradient(circle at center, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 4px),
+    radial-gradient(circle at center, #78350f 0%, #b45309 42%, #f59e0b 75%, #451a03 100%);
+}
+.vn-disc.skin-midnight {
+  background:
+    repeating-radial-gradient(circle at center, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1px, transparent 1px, transparent 4px),
+    radial-gradient(circle at center, #0f172a 0%, #1e3a8a 48%, #020617 100%);
+}
+.vn-disc.skin-silver {
+  background:
+    repeating-radial-gradient(circle at center, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 4px),
+    radial-gradient(circle at center, #e4e4e7 0%, #a1a1aa 48%, #3f3f46 100%);
+}
+.vn-disc.skin-wine {
+  background:
+    repeating-radial-gradient(circle at center, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1px, transparent 1px, transparent 4px),
+    radial-gradient(circle at center, #4c0519 0%, #9f1239 52%, #1c050d 100%);
+}
+
+/* Ánh sáng phản chiếu trên rãnh đĩa */
+.vn-disc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.14) 28deg,
+    transparent 62deg,
+    transparent 180deg,
+    rgba(255, 255, 255, 0.1) 215deg,
+    transparent 245deg,
+    transparent 360deg
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Nhãn ảnh bìa giữa đĩa */
+.vn-label {
+  position: relative;
+  width: 52%;
+  height: 52%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(135deg, #312e81, #0f172a);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.5), inset 0 0 18px rgba(0, 0, 0, 0.35);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vn-label-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.vn-label-fallback {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  padding: 8px;
+}
+
+/* Lỗ trục giữa đĩa */
+.vn-spindle {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f4f4f5, #71717a 65%, #18181b 100%);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.55);
+  z-index: 5;
+}
+
+/* Cần kim (Tonearm) */
+.vn-tonearm {
+  position: absolute;
+  top: 22px;
+  right: 26px;
+  width: 10px;
+  height: 145px;
+  transform-origin: 50% 8px;
+  transform: rotate(-28deg);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.vn-tonearm.is-playing {
+  transform: rotate(12deg);
+}
+
+.vn-tonearm-pivot {
+  position: absolute;
+  top: -10px;
+  left: -13px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #d4d4d8, #52525b 70%, #18181b 100%);
+  border: 2px solid #27272a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+}
+
+.vn-tonearm-bar {
+  position: absolute;
+  top: 10px;
+  left: 2px;
+  width: 6px;
+  height: 122px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #71717a, #f4f4f5, #52525b);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.vn-tonearm-head {
+  position: absolute;
+  bottom: 2px;
+  left: -5px;
+  width: 18px;
+  height: 26px;
+  border-radius: 4px;
+  background: #27272a;
+  border: 1px solid #52525b;
+  transform: rotate(-16deg);
+}
+
+@keyframes vpSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Chế độ Tâm điểm: làm mờ toàn bộ giao diện, chỉ giữ máy & đĩa nhạc xoay */
+.vn-focus-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: rgba(0, 0, 0, 0.84);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  gap: 20px;
+  animation: vpFadeIn 0.24s ease;
+}
+
+.vn-focus-overlay.is-open {
+  display: flex;
+}
+
+.vn-focus-overlay .vn-turntable {
+  width: min(410px, 84vw);
+  height: min(410px, 84vw);
+}
+
+.vn-focus-controls {
+  width: min(460px, 92vw);
+  background: rgba(18, 18, 20, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 16px 18px;
+  color: #f4f4f5;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+@keyframes vpFadeIn {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Danh sách đĩa */
+.vn-disc-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.vn-disc-item:hover {
+  border-color: #a5b4fc;
+  background: #f8fafc;
+}
+
+.vn-disc-item.is-active {
+  border-color: #6366f1;
+  background: #eef2ff;
+}
+
+html.dark .vn-disc-item {
+  background: #0a0a0a;
+  border-color: #262626;
+}
+
+html.dark .vn-disc-item:hover {
+  background: #141414;
+  border-color: #3f3f46;
+}
+
+html.dark .vn-disc-item.is-active {
+  background: #18181b;
+  border-color: #71717a;
+}
+
+/* Nút dropzone riêng cho .tntdisc */
+.vn-dropzone {
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.vn-dropzone:hover,
+.vn-dropzone.is-drag {
+  border-color: #4f46e5;
+  background: #eef2ff;
+}
+
+html.dark .vn-dropzone {
+  background: #0a0a0a;
+  border-color: #262626;
+}
+
+html.dark .vn-dropzone:hover,
+html.dark .vn-dropzone.is-drag {
+  background: #141414;
+  border-color: #71717a;
+}
+
+/* Ẩn cuộn trang khi đang bật chế độ Tâm điểm */
+html.vn-focus-lock,
+body.vn-focus-lock {
+  overflow: hidden !important;
+}

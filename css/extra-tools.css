@@ -1,0 +1,267 @@
+/* ==========================================================================
+   TNT OneHub — 5 Tiện ích Mở rộng (CSS tách riêng, nền tối đen thuần)
+   Dùng chung cho: Đổi ảnh hàng loạt, Favicon, Xưởng CSS, Mã vạch, Đếm ngược
+   ========================================================================== */
+
+.et-panel {
+  --et-panel: #ffffff;
+  --et-panel-alt: #f5f5f5;
+  --et-border: #e5e5e5;
+  --et-text: #111111;
+  --et-muted: #525252;
+  --et-accent: #4f46e5;
+  --et-code-bg: #0a0a0a;
+  --et-code-text: #f5f5f5;
+  color: var(--et-text);
+}
+
+body.tnt-theme-dark .et-panel {
+  --et-panel: #0a0a0a;
+  --et-panel-alt: #141414;
+  --et-border: #2a2a2a;
+  --et-text: #ffffff;
+  --et-muted: #b3b3b3;
+  --et-accent: #6366f1;
+  --et-code-bg: #000000;
+  --et-code-text: #f5f5f5;
+}
+
+.et-card {
+  background-color: var(--et-panel);
+  border: 1px solid var(--et-border);
+  border-radius: 1rem;
+  padding: 1.35rem;
+}
+
+.et-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--et-text);
+}
+
+.et-desc {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--et-muted);
+}
+
+.et-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--et-text);
+  margin-bottom: 0.35rem;
+}
+
+.et-input,
+.et-select {
+  width: 100%;
+  padding: 0.52rem 0.75rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--et-border);
+  background-color: var(--et-panel-alt);
+  color: var(--et-text);
+  font-size: 0.84rem;
+  outline: none;
+}
+
+.et-input:focus,
+.et-select:focus {
+  border-color: var(--et-accent);
+}
+
+.et-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: 0.68rem;
+  border: 1px solid var(--et-border);
+  background-color: var(--et-panel-alt);
+  color: var(--et-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s, filter 0.15s;
+}
+
+.et-btn:hover {
+  border-color: var(--et-accent);
+}
+
+.et-btn.et-primary {
+  background-color: var(--et-accent);
+  border-color: var(--et-accent);
+  color: #ffffff;
+}
+
+.et-btn.et-primary:hover {
+  filter: brightness(1.08);
+}
+
+.et-btn.is-active {
+  background-color: var(--et-accent);
+  border-color: var(--et-accent);
+  color: #ffffff;
+}
+
+.et-code {
+  margin: 0;
+  padding: 0.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--et-border);
+  background-color: var(--et-code-bg);
+  color: var(--et-code-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.et-dropzone {
+  border: 2px dashed var(--et-border);
+  border-radius: 0.9rem;
+  padding: 1.35rem 1rem;
+  text-align: center;
+  background-color: var(--et-panel-alt);
+  color: var(--et-muted);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.et-dropzone:hover,
+.et-dropzone.is-drag {
+  border-color: var(--et-accent);
+  color: var(--et-text);
+}
+
+.et-list-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--et-border);
+  background-color: var(--et-panel-alt);
+}
+
+.et-fav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 0.75rem;
+}
+
+.et-fav-box {
+  padding: 0.8rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--et-border);
+  background-color: var(--et-panel-alt);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.et-stage {
+  min-height: 210px;
+  border-radius: 0.9rem;
+  border: 1px solid var(--et-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  overflow: hidden;
+}
+
+.et-stage-dark {
+  background-color: #000000;
+  background-image: radial-gradient(#262626 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.et-stage-light {
+  background-color: #f8f8f8;
+  background-image: radial-gradient(#d4d4d4 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.et-preview-box {
+  width: 190px;
+  height: 112px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: #141414;
+  border: 1px solid #2e2e2e;
+}
+
+.et-countdown-screen {
+  border-radius: 1rem;
+  border: 1px solid var(--et-border);
+  background-color: #000000;
+  color: #ffffff;
+  padding: 2rem 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.et-countdown-screen:fullscreen {
+  border-radius: 0;
+  border: none;
+  background-color: #000000;
+}
+
+.et-cd-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.et-cd-tile {
+  min-width: 82px;
+  padding: 0.85rem 0.75rem;
+  border-radius: 0.9rem;
+  background-color: #111111;
+  border: 1px solid #2e2e2e;
+}
+
+.et-cd-num {
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1.05;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.et-cd-unit {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #a3a3a3;
+  margin-top: 0.25rem;
+}
+
+.et-barcode-wrap {
+  padding: 1.25rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--et-border);
+  background-color: #ffffff;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}

@@ -1,0 +1,480 @@
+/* ============================================================================
+ * TNT OneHub — Mobile Responsive Polish (<= 768px / <= 640px)
+ * Chỉ áp dụng trên màn hình điện thoại & máy tính bảng nhỏ để không phá Desktop.
+ * ============================================================================ */
+
+html,
+body {
+  overflow-x: clip !important;
+  max-width: 100%;
+}
+
+/* Đảm bảo Sidebar & Topbar luôn cố định mượt trên Desktop, không bị cuộn trôi */
+@media (min-width: 1024px) {
+  #sidebar {
+    position: sticky !important;
+    top: 0 !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    align-self: flex-start !important;
+  }
+
+  main > div.sticky {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 20 !important;
+  }
+}
+
+main,
+.tool-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  /* Chống tràn ngang trên card, bảng & khung code */
+  .tool-panel table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tool-panel pre,
+  .tool-panel code {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Cài đặt: chuyển menu trái thành thanh pill ngang cuộn mượt trên điện thoại */
+  .set-shell {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: auto !important;
+  }
+
+  .set-nav {
+    width: 100% !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid var(--set-border, #e2e8f0) !important;
+    padding: 10px 12px !important;
+  }
+
+  .set-nav-title {
+    margin-bottom: 6px !important;
+  }
+
+  .set-nav-list,
+  .set-nav > div {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .set-nav-list::-webkit-scrollbar,
+  .set-nav > div::-webkit-scrollbar {
+    display: none;
+  }
+
+  .set-nav-btn {
+    white-space: nowrap !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    padding: 8px 12px !important;
+    font-size: 12.5px !important;
+  }
+
+  .set-content,
+  .set-body {
+    padding: 16px !important;
+  }
+
+  .set-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+
+  .set-chip-group {
+    flex-wrap: wrap !important;
+    width: 100%;
+  }
+
+  .set-kv {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Giảm khoảng đệm thừa trên điện thoại để có thêm diện tích làm việc */
+  .tool-panel > div {
+    max-width: 100%;
+  }
+
+  /* Thanh trên cùng: gói gọn, không tràn nút */
+  #breadcrumb-group {
+    display: none;
+  }
+
+  #back-home-btn {
+    padding: 6px 10px !important;
+    font-size: 11.5px !important;
+  }
+
+  /* Chống iOS Safari tự phóng to màn hình khi chạm ô nhập */
+  input[type="text"],
+  input[type="search"],
+  input[type="number"],
+  input[type="url"],
+  input[type="email"],
+  input[type="password"],
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  /* Nút bấm dễ chạm ngón tay hơn */
+  .tnt-tab-chip {
+    min-width: 82px;
+    max-width: 165px;
+    height: 36px;
+    padding: 0 9px 0 11px;
+  }
+
+  .tnt-tab-close {
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+  }
+}
+
+/* TNT Security Shield v1.0.0 — Flat ChatGPT-style Layout */
+.tnt-sec-card {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid var(--set-border, #e2e8f0);
+  background: transparent;
+}
+
+.tnt-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--set-border, #e2e8f0);
+}
+
+.tnt-sec-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--set-text, #111111);
+}
+
+/* Bỏ vòng đen quanh v1.0.0 — chữ mảnh gọn gàng */
+.tnt-sec-version {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--set-muted, #737373);
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.tnt-sec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .tnt-sec-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tnt-sec-item {
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--set-border, #e2e8f0);
+  background: transparent;
+  padding: 12px 0;
+}
+
+.tnt-sec-item-k {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--set-muted, #737373);
+  margin-bottom: 2px;
+}
+
+.tnt-sec-item-v {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--set-text, #111111);
+}
+
+.tnt-sec-item-v.is-ok { color: #059669; }
+.tnt-sec-item-v.is-warn { color: #d97706; }
+.tnt-sec-item-v.is-bad { color: #dc2626; }
+
+body.tnt-theme-dark .tnt-sec-item-v.is-ok,
+html.dark .tnt-sec-item-v.is-ok { color: #34d399; }
+body.tnt-theme-dark .tnt-sec-item-v.is-warn,
+html.dark .tnt-sec-item-v.is-warn { color: #fbbf24; }
+body.tnt-theme-dark .tnt-sec-item-v.is-bad,
+html.dark .tnt-sec-item-v.is-bad { color: #f87171; }
+
+#tnt-sec-time {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Nút gạt bật/tắt quyền mượt (iOS-style Toggle Switch) */
+.tnt-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.tnt-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.tnt-switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #cbd5e1;
+  transition: background-color 0.18s ease;
+}
+
+.tnt-switch-track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tnt-switch input:checked + .tnt-switch-track {
+  background: #4f46e5;
+}
+
+.tnt-switch input:checked + .tnt-switch-track::after {
+  transform: translateX(20px);
+}
+
+body.tnt-theme-dark .tnt-switch-track,
+html.dark .tnt-switch-track {
+  background: #333338;
+}
+
+body.tnt-theme-dark .tnt-switch input:checked + .tnt-switch-track,
+html.dark .tnt-switch input:checked + .tnt-switch-track {
+  background: #6366f1;
+}
+
+/* ============================================================================
+ * Tinh chỉnh đồng bộ giao diện phẳng, gọn cho tất cả tiện ích (Desktop & Mobile)
+ * Không phá vỡ bố cục lưới hay responsive trên điện thoại.
+ * ============================================================================ */
+.tool-panel:not(#panel-home):not(#panel-settings) > .bg-white.rounded-2xl:first-child,
+.tool-panel:not(#panel-home):not(#panel-settings) > .bg-white.rounded-xl:first-child {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 6px 2px 14px !important;
+  border-radius: 0 !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+body.tnt-theme-dark .tool-panel:not(#panel-home):not(#panel-settings) > .bg-white.rounded-2xl:first-child,
+body.tnt-theme-dark .tool-panel:not(#panel-home):not(#panel-settings) > .bg-white.rounded-xl:first-child,
+html.dark .tool-panel:not(#panel-home):not(#panel-settings) > .bg-white.rounded-2xl:first-child,
+html.dark .tool-panel:not(#panel-home):not(#panel-settings) > .bg-white.rounded-xl:first-child {
+  background: transparent !important;
+  border-bottom-color: #1f1f1f !important;
+}
+
+.tool-panel:not(#panel-home):not(#panel-settings) .bg-white.rounded-2xl:not(:first-child),
+.tool-panel:not(#panel-home):not(#panel-settings) > div > .bg-white.rounded-2xl {
+  border-color: #e8edf3;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+body.tnt-theme-dark .tool-panel:not(#panel-home):not(#panel-settings) .bg-white.rounded-2xl:not(:first-child),
+body.tnt-theme-dark .tool-panel:not(#panel-home):not(#panel-settings) > div > .bg-white.rounded-2xl,
+html.dark .tool-panel:not(#panel-home):not(#panel-settings) .bg-white.rounded-2xl:not(:first-child),
+html.dark .tool-panel:not(#panel-home):not(#panel-settings) > div > .bg-white.rounded-2xl {
+  background-color: #0c0c0c !important;
+  border-color: #1f1f1f !important;
+  box-shadow: none !important;
+}
+
+/* Đảm bảo card & tiêu đề gọn gàng trên điện thoại */
+@media (max-width: 640px) {
+  .tool-panel:not(#panel-home):not(#panel-settings) > .bg-white.rounded-2xl:first-child,
+  .tool-panel:not(#panel-home):not(#panel-settings) > .bg-white.rounded-xl:first-child {
+    padding: 4px 0 12px !important;
+  }
+}
+
+/* ============================================================================
+ * Mobile Typography & Anti-Overlap Polish (<= 768px / <= 640px ONLY)
+ * Desktop (>= 1024px) hoàn toàn không bị ảnh hưởng.
+ * ============================================================================ */
+@media (max-width: 768px) {
+  .set-shell {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .set-sidebar {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    border-right: 0 !important;
+    border-bottom: 1px solid var(--set-border, #e2e8f0) !important;
+    padding: 6px 2px 10px !important;
+  }
+
+  .set-sidebar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .set-sidebar-title {
+    display: none !important;
+  }
+
+  .set-content {
+    padding: 16px 2px 24px !important;
+  }
+
+  .set-row > div:first-child {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .set-select {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .set-heading {
+    font-size: 1.2rem !important;
+    line-height: 1.3 !important;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Chống chữ dài / URL / nhãn tràn ngang hoặc đè lên nút bên cạnh */
+  .tool-panel,
+  .tool-panel h2,
+  .tool-panel h3,
+  .tool-panel p,
+  .tool-panel label,
+  .tool-panel span,
+  .tool-panel div {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+
+  .tool-panel a,
+  .tool-panel .font-mono,
+  .tool-panel .break-all {
+    overflow-wrap: anywhere;
+  }
+
+  /* Thanh trên cùng: ẩn cả mũi tên > khi đã ẩn breadcrumb-group, chống chèn chữ */
+  #breadcrumb-group,
+  #breadcrumb-group + svg,
+  #breadcrumb-group + i {
+    display: none !important;
+  }
+
+  #breadcrumb-title {
+    min-width: 0;
+    max-width: 58vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13.5px;
+  }
+
+  #back-home-btn {
+    flex-shrink: 0;
+    padding: 6px 10px !important;
+    font-size: 11.5px !important;
+  }
+
+  /* Tiêu đề & mô tả công cụ thoáng hơn, không dính sát vào nhau */
+  .tool-panel h2 {
+    font-size: 1.05rem !important;
+    line-height: 1.35 !important;
+  }
+
+  .tool-panel h3 {
+    line-height: 1.35 !important;
+  }
+
+  .tool-panel p {
+    line-height: 1.5 !important;
+  }
+
+  /* Nút bấm & thẻ flex trên điện thoại có khoảng thở rõ ràng, không ép chữ */
+  .tool-panel .flex {
+    min-width: 0;
+  }
+
+  .tool-panel .bg-white.rounded-2xl,
+  .tool-panel .rounded-2xl {
+    padding: 14px !important;
+  }
+
+  .tool-panel:not(#panel-home):not(#panel-settings) > .bg-white.rounded-2xl:first-child,
+  .tool-panel:not(#panel-home):not(#panel-settings) > .bg-white.rounded-xl:first-child {
+    padding: 4px 2px 12px !important;
+  }
+
+  /* Không cho nút trong hàng đôi bị co chữ thành 2–3 dòng méo mó */
+  .tool-panel button {
+    line-height: 1.3;
+  }
+
+  /* Khung khoảng cách chính của trang gọn, thoáng trên điện thoại */
+  main > div.flex-1 {
+    padding: 12px 12px 24px !important;
+  }
+}
