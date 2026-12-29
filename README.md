@@ -1,48 +1,119 @@
-# TNT OneHub v2.0
+<div align="center"> <img src="assets/logo.png" alt="TNT OneHub Logo" width="88" height="88" /> <h1>TNT OneHub</h1> <p><strong>Nền tảng tiện ích web tĩnh đa năng phía trình duyệt (by TNT MemeForgeStudio)</strong></p> <p> Miễn phí · Không đăng nhập · Chạy trực tiếp trên trình duyệt (client-side) · Hỗ trợ 20 ngôn ngữ </p>
 
-Nền tảng tiện ích web tĩnh đa năng do **TNT MemeForgeStudio** phát triển (© 2026) — **100% miễn phí**, không cần đăng nhập, chạy trực tiếp trong trình duyệt (phần lớn xử lý tạm trên RAM, không gửi dữ liệu người dùng lên máy chủ).
+<p> <a href="https://tnt-help-docs.pages.dev/">Trang chủ Hỗ trợ</a> · <a href="https://tnt-help-docs.pages.dev/#/onehub/docs">Tài liệu kỹ thuật</a> · <a href="https://tnt-help-docs.pages.dev/#/onehub/support">Khắc phục lỗi</a> · <a href="https://tnt-help-docs.pages.dev/#/privacy">Chính sách bảo mật</a> · <a href="https://github.com/tntmemeforgestudio/tnt-onehub/issues">Báo lỗi (Issues)</a> </p>
 
-## Điểm nổi bật
-- **40 tiện ích tích hợp**: Tìm Website Nhanh (**100.000+ web sạch**), Kho **20.000 AI Pro Skill Set**, Dịch thuật, Banana 3 Prompt Studio, Ghi âm & Quay Video tách chế độ (Stereo 48 kHz), **Đĩa Nghe Nhạc (TNT Vinyl Studio)** xuất `.tntdisc` / `.html` offline, Vẽ Mỹ thuật, Pixel Art, Code Sandbox, Ghép/Cắt PDF, Bảng tính & Biểu đồ, Tài chính, Đếm ngược, Giờ Thế giới, Thói quen 7 Ngày, Tính BMI/Nước/Calo, Chia Tiền Nhóm, Thư viện Đồ họa (MIT)...
-- **Hệ thống 20 ngôn ngữ tách file riêng (`js/i18n/`)**:
-  - `js/i18n/index.js` — file mẹ tự nhận diện ngôn ngữ/múi giờ, nạp động (lazy-load) không tải lại trang.
-  - `js/i18n/langs/vi.js` 🇻🇳 Tiếng Việt (chủ đạo), `en.js` 🇺🇸 English (100% làm ngôn ngữ quốc tế dự phòng), cùng 18 file ngôn ngữ riêng khác (có lá cờ Emoji, hỗ trợ `RTL` cho tiếng Ả Rập).
-- **Bảng chuột phải / nhấn giữ thông minh (`js/contextMenu.js`)**: Dán 2 kiểu trong ô nhập/tìm kiếm, chụp màn hình PNG, đo tốc độ mạng nhanh bằng vòng tròn SVG (Đỏ/Cam/Vàng/Xanh), đổi Sáng/Tối đồng bộ.
-- **Thanh tab kiểu trình duyệt**: Lăn chuột ngang, kéo thả chuột trái, vuốt chạm và nút mũi tên `‹` / `›` tự hiện khi tràn.
-- **Cấu hình hiệu năng (Thấp / Bình thường / Cao)**: Chọn trong **Cài đặt → Giao diện** để tối ưu RAM/GPU và tự tải lại trang sạch khi đổi mức.
-- **TNT Security Shield v1.0.0**: Tích hợp trong **Cài đặt → Quyền & Bảo mật**, tự quét giao thức, CSP, `localStorage`, liên kết `http://`, inline handler và quyền thiết bị.
-- **Dark Mode đen thuần trung tính** & **CSP chặt** (không dùng `eval` hay `new Function`).
+<p> <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT License" /> <img src="https://img.shields.io/badge/release-v2.0-111827?style=flat-square" alt="Release v2.0" /> <img src="https://img.shields.io/badge/architecture-static%20client--side-0f766e?style=flat-square" alt="Static Client-Side" /> <img src="https://img.shields.io/badge/i18n-20%20languages-4338ca?style=flat-square" alt="20 Languages" /> <img src="https://img.shields.io/badge/backend-none-52525b?style=flat-square" alt="No Backend" /> </p> </div>
 
-## Cấu trúc thư mục
-- `index.html` — Giao diện chính (40 tiện ích).
-- `css/` — Các stylesheet tách riêng (`style.css`, `workspace-shell.css`, `context-menu.css`, `custom-select.css`, `vinyl-player.css`, `i18n.css`).
-- `js/` — Mã nguồn chính, `js/tools/` (module từng tiện ích), `js/data/` (100.000 web & 20.000 Skill), `js/i18n/` (file mẹ + `langs/` 20 file nước riêng).
-- `assets/` — Logo thương hiệu TNT OneHub.
-- `_headers` — Cấu hình HTTP security headers (dành cho **Cloudflare Pages**).
-- `.nojekyll` — Giúp **GitHub Pages** phục vụ file tĩnh sạch không qua Jekyll.
-- `.gitignore` — Bỏ qua file rác hệ điều hành, IDE và khóa bí mật.
-- `LICENSE` — Giấy phép **MIT License**.
+Lưu ý quan trọng trước khi sử dụng (tránh mất dữ liệu & hiểu nhầm tính năng):
 
-## Đưa lên GitHub & GitHub Pages
-1. Tạo repository mới trên GitHub (ví dụ: `tnt-onehub`).
-2. Giải nén toàn bộ thư mục này vào repo rồi đẩy lên nhánh `main`:
-   ```bash
-   git init
-   git add .
-   git commit -m "Release TNT OneHub v2.0"
-   git branch -M main
-   git remote add origin https://github.com/tntmemeforgestudio/tnt-onehub.git
-   git push -u origin main
-   ```
-3. Bật **GitHub Pages**: vào **Settings → Pages → Build and deployment → Source: Deploy from a branch**, chọn **`main`** và thư mục **`/ (root)`**, bấm **Save**.
-4. (Tùy chọn) Nếu dùng **Cloudflare Pages**, chỉ cần kết nối trực tiếp cùng repo GitHub đó — Cloudflare sẽ tự nhận `_headers` để áp dụng đầy đủ CSP bảo mật.
+Không có máy chủ lưu trữ tài khoản: toàn bộ ghi chú, danh sách việc cần làm, lịch, thói quen, tab đang mở và cài đặt đều lưu cục bộ trong localStorage của trình duyệt (14 khóa). Nếu bạn xóa dữ liệu duyệt web hoặc mở tab ẩn danh, dữ liệu đó sẽ mất — hãy chủ động sao lưu định kỳ trong Cài đặt → Dữ liệu & Lưu trữ.
 
-## Bảo mật
-- Bật **2FA** cho GitHub và Cloudflare.
-- Không commit mật khẩu, API key hoặc file `.pem` / `.env`.
-- Bản quyền: **MIT License** — © 2026 **TNT MemeForgeStudio**.
+Quyền thiết bị cần HTTPS hoặc localhost: Micro, Camera, Quay màn hình, Clipboard và PWA/Service Worker chỉ hoạt động trong ngữ cảnh bảo mật (https:// hoặc http://localhost), không chạy đầy đủ khi mở trực tiếp tệp file://.
 
-## Hỗ trợ & Tài liệu
+Kết nối bên thứ ba (tùy chọn theo công cụ): phần lớn tiện ích xử lý ngay trên RAM, nhưng một số tính năng có gọi dịch vụ ngoài đã khai báo công khai trong _headers (dịch thuật, tỷ giá, đo tốc độ mạng, nhúng YouTube/Vimeo và CDN tải thư viện).
 
-- Trang trợ giúp & tài liệu chính thức: https://tnt-help-docs.pages.dev/
-- Mã nguồn mở (MIT): https://github.com/tntmemeforgestudio/tnt-onehub
+Phần mềm cung cấp nguyên trạng (MIT): không đi kèm bảo đảm tuyệt đối; nếu gặp lỗi, vui lòng mở Issue kèm trình duyệt, bước tái hiện và ảnh chụp màn hình (tránh gửi thông tin cá nhân nhạy cảm).
+
+Tổng quan
+
+TNT OneHub v2.0 là bộ công cụ web tĩnh do TNT MemeForgeStudio phát triển (© 2026) và phát hành theo Giấy phép MIT. Dự án tập trung vào tốc độ, khả năng dùng ngay không cần tạo tài khoản, giao diện Sáng / Tối thuần đen (#000000), thanh tab kéo thả, menu chuột phải thông minh và bảng điều khiển khắc phục lỗi tích hợp sẵn.
+
+Theo bản mã nguồn kiểm toán hiện tại:
+
+101–102 tệp tĩnh, gồm 46 module trong js/tools/ và 80 tệp JavaScript vượt qua kiểm tra cú pháp node --check.
+
+5 nhóm / 39 công cụ hiển thị trên thanh điều hướng (cộng Trang chủ & Cài đặt = 41 mục; README cũ ghi tròn 40 tiện ích).
+
+20 gói ngôn ngữ tách riêng trong js/i18n/langs/ (ar, de, en, es, fr, hi, id, it, ja, ko, nl, pl, pt, ru, sv, th, tr, vi, zh-CN, zh-TW), hỗ trợ RTL cho tiếng Ả Rập.
+
+TNT Security Shield v1.0.0 tích hợp sẵn trong Cài đặt → Quyền & Bảo mật.
+
+Bắt đầu nhanh
+
+1. Chạy thử trên máy (Local)
+
+Khuyến nghị mở qua máy chủ tĩnh cục bộ thay vì nhấp đúp mở file://:
+
+git clone https://github.com/tntmemeforgestudio/tnt-onehub.git
+cd tnt-onehub
+python3 -m http.server 8080
+
+Sau đó mở http://localhost:8080 trong trình duyệt.
+
+2. Tự triển khai (Deploy miễn phí)
+
+Cloudflare Pages: kéo thả thư mục dự án (hoặc kết nối kho GitHub này). Dự án đã kèm sẵn _headers cấu hình HTTP security headers chuẩn cho Cloudflare Pages.
+
+GitHub Pages: bật Pages từ nhánh main (đã có sẵn tệp .nojekyll).
+
+(Lưu ý: nếu muốn dùng tên miền hoặc đường dẫn gọn không kèm tên cá nhân, ưu tiên *.pages.dev hoặc tên miền riêng.)
+
+Khắc phục lỗi tích hợp sẵn
+
+Mở Cài đặt → Khắc phục lỗi để chạy bảng điều khiển với 16 lệnh thực tế:
+
+Nhóm
+
+Lệnh
+
+Kiểm tra & quét
+
+help, status, scan, logs, about
+
+Bộ nhớ & lưu trữ
+
+check storage, repair storage
+
+Quyền, mạng & ngữ cảnh
+
+check perms, check net, check context
+
+Sửa nhanh theo công cụ
+
+fix all, fix <tool-id>
+
+Đặt lại & dọn dẹp
+
+reset ui, reset media, reset all --confirm, clear
+
+Hướng dẫn xử lý chi tiết cho 7 lỗi thường gặp (cache bản cũ sw.js, quyền Micro/Camera/Clipboard, lỗi dịch MyMemory, Video HD/nhúng, hỏng localStorage, triển khai & _headers, giảm lag) xem tại Trung tâm Hỗ trợ TNT OneHub.
+
+Bảo mật, quyền riêng tư & mạng ngoài
+
+Không cookie theo dõi, không backend nhận dữ liệu cá nhân.
+
+Service Worker (sw.js) chỉ cache tài nguyên cùng nguồn (same-origin).
+
+Danh sách miền bên ngoài khai báo trong _headers: api.mymemory.translated.net (dịch thuật), open.er-api.com (tỷ giá), speed.cloudflare.com (đo tốc độ mạng), www.youtube-nocookie.com, player.vimeo.com (nhúng video), và 3 CDN (cdn.tailwindcss.com, unpkg.com, cdnjs.cloudflare.com).
+
+Lưu ý minh bạch kiểm toán: một số script CDN hiện chưa gắn SRI integrity và còn vài liên kết cũ dùng http:// trong danh mục website js/data.js.
+
+Đọc đầy đủ tại Chính sách bảo mật.
+
+Cấu trúc thư mục chính
+
+tnt-onehub/
+├── index.html          # Khung giao diện chính & thanh điều hướng 5 nhóm công cụ
+├── css/                # Các stylesheet tách riêng (style, settings, shell, theme, i18n...)
+├── js/
+│   ├── tools/          # 46 module tiện ích tách biệt
+│   ├── data/           # Danh mục website & AI Skill
+│   └── i18n/langs/     # 20 gói ngôn ngữ độc lập
+├── assets/             # Logo & tài nguyên tĩnh cục bộ
+├── sw.js               # Service Worker (chỉ cache cùng nguồn)
+├── site.webmanifest    # Cấu hình PWA
+├── _headers            # HTTP security headers cho Cloudflare Pages
+├── .nojekyll           # Tương thích GitHub Pages
+└── LICENSE             # Giấy phép MIT
+
+Báo lỗi & đóng góp
+
+Báo lỗi / góp ý tính năng: mở GitHub Issues. Vui lòng nêu rõ: tên trình duyệt, thiết bị/hệ điều hành, đường dẫn đang chạy (localhost hay https://), bước tái hiện và ảnh lỗi (đã che thông tin cá nhân).
+
+Đóng góp mã nguồn / bản dịch: Fork kho này, tạo nhánh mới, kiểm tra cú pháp (node --check) cho các tệp .js đã sửa rồi gửi Pull Request.
+
+Báo lỗ hổng bảo mật: đừng đăng công khai mã khai thác hoặc dữ liệu nhạy cảm lên Issue công khai — hãy mô tả khái quát hoặc dùng kênh liên hệ bảo mật khi dự án bổ sung.
+
+Giấy phép
+
+Phát hành theo Giấy phép MIT — Copyright (c) 2026 TNT MemeForgeStudio.
